@@ -1,0 +1,746 @@
+{
+  "cllein": {
+    "id": "cllein",
+    "name": "Cllein Moretti",
+    "shortName": "Cllein",
+    "handle": "@jellychibi0.0",
+    "role": "FOUNDER",
+    "branch": "founder",
+    "lineage": "Founder · Head of House Moretti",
+    "status": "Do Not Disturb",
+    "accent": "#dc2626",
+    "avatar": "https://cdn.discordapp.com/avatars/1269653758208380999/def7285a2f66be6c9029c3a8f5808fc5.png?size=512",
+    "banner": "https://cdn.discordapp.com/banners/1269653758208380999/395ee99f35f6f48a5ba27ab8fee9e084.png?size=1024",
+    "bio": "Founder of the Moretti bloodline. Family first. Everything else is business.",
+    "views": 248910,
+    "song": {
+      "title": "MIDNIGHT SYNDICATE",
+      "artist": "Cllein Moretti",
+      "src": "",
+      "cover": "https://images.unsplash.com/photo-1614613535308-eb5fbd3d2c17?auto=format&fit=crop&w=300&q=80",
+      "freq": 146.83
+    },
+    "socials": [
+      {
+        "name": "Discord",
+        "tag": "cllein#0001"
+      },
+      {
+        "name": "Instagram",
+        "tag": "@cllein.moretti"
+      },
+      {
+        "name": "TikTok",
+        "tag": "@clleinmoretti"
+      },
+      {
+        "name": "Spotify",
+        "tag": "Cllein Vault"
+      }
+    ],
+    "setup": [
+      {
+        "k": "CPU",
+        "v": "Ryzen 9 7950X3D"
+      },
+      {
+        "k": "GPU",
+        "v": "RTX 4090 Founders"
+      },
+      {
+        "k": "Mouse",
+        "v": "Logitech G Pro X Superlight 2"
+      },
+      {
+        "k": "Keyboard",
+        "v": "Wooting 60HE+"
+      }
+    ],
+    "gallery": [
+      "https://images.unsplash.com/photo-1511193311914-0346f16efe90?auto=format&fit=crop&w=600&q=80",
+      "https://images.unsplash.com/photo-1542751371-adc38448a05e?auto=format&fit=crop&w=600&q=80"
+    ],
+    "upload": "Moretti Crest Vol. IV uploaded.",
+    "game": "Not in a game right now.",
+    "recent": [
+      "Reviewed bloodline roster",
+      "Updated family ruleset"
+    ],
+    "clip": "https://images.unsplash.com/photo-1511193311914-0346f16efe90?auto=format&fit=crop&w=600&q=80",
+    "discordId": "1269653758208380999"
+  },
+  "gaken": {
+    "id": "gaken",
+    "discordId": "1207808097863737405",
+    "name": "Gaken Moretti",
+    "shortName": "GAKEN",
+    "handle": "@aint.logic",
+    "role": "UNDERBOSS",
+    "branch": "cllein-sub",
+    "lineage": "Cllein's Line · Second in Command",
+    "status": "Offline",
+    "accent": "#dc2626",
+    "avatar": "https://cdn.discordapp.com/avatars/1207808097863737405/483f5ac943427e74f45fc50b0e8ad81e.png?size=512",
+    "banner": "https://cdn.discordapp.com/banners/1207808097863737405/a_dfd4c4a2e0c005d7dd952db3625d422d.gif?size=1024",
+    "bio": "Directly under Cllein. Family first. Everything else is business.",
+    "views": 51200,
+    "song": {
+      "title": "GAKEN NOIR",
+      "artist": "Gaken Moretti",
+      "src": "",
+      "cover": "https://images.unsplash.com/photo-1614613535308-eb5fbd3d2c17?auto=format&fit=crop&w=300&q=80",
+      "freq": 150
+    },
+    "socials": [
+      {
+        "name": "Discord",
+        "tag": "gaken.moretti"
+      },
+      {
+        "name": "Instagram",
+        "tag": "@gaken.moretti"
+      }
+    ],
+    "setup": [
+      {
+        "k": "Role",
+        "v": "Cllein's Direct Lieutenant"
+      },
+      {
+        "k": "Affiliation",
+        "v": "Moretti Syndicate"
+      }
+    ],
+    "gallery": [
+      "https://images.unsplash.com/photo-1511193311914-0346f16efe90?auto=format&fit=crop&w=600&q=80"
+    ],
+    "upload": "No recent upload found.",
+    "game": "Not in a game right now.",
+    "recent": [
+      "Overseeing Cllein's bloodline"
+    ],
+    "clip": "https://images.unsplash.com/photo-1511193311914-0346f16efe90?auto=format&fit=crop&w=600&q=80"
+  },
+  "iyennie": {
+    "id": "iyennie",
+    "name": "Iyennie Moretti",
+    "shortName": "iyennie",
+    "handle": "@only_yennie",
+    "role": "CO-FOUNDER",
+    "branch": "cofounder",
+    "lineage": "Co-Founder · House Moretti",
+    "status": "Offline",
+    "accent": "#e11d48",
+    "avatar": "https://cdn.discordapp.com/avatars/714714156728582174/d2cc21b62b3befd2547ea0bae56734f7.png?size=512",
+    "banner": "https://cdn.discordapp.com/banners/714714156728582174/a_aa0fca6351f95ca63568e712dcd28a58.gif?size=1024",
+    "bio": "Co-Founder of Moretti. Real ones stay.",
+    "views": 156084,
+    "song": {
+      "title": "ICED COFFEE O MANGO SHAKE",
+      "artist": "iyennie",
+      "src": "",
+      "cover": "https://images.unsplash.com/photo-1493225457124-a3eb161ffa5f?auto=format&fit=crop&w=300&q=80",
+      "freq": 174.61
+    },
+    "socials": [
+      {
+        "name": "Discord",
+        "tag": "iyennie"
+      },
+      {
+        "name": "Instagram",
+        "tag": "@only_yennie"
+      },
+      {
+        "name": "TikTok",
+        "tag": "@iyennie"
+      },
+      {
+        "name": "Spotify",
+        "tag": "iyennie"
+      }
+    ],
+    "setup": [
+      {
+        "k": "Display",
+        "v": "27\" 240Hz OLED"
+      },
+      {
+        "k": "Audio",
+        "v": "Sony WH-1000XM5"
+      },
+      {
+        "k": "Mouse",
+        "v": "Razer Viper V3 Pro"
+      },
+      {
+        "k": "Mic",
+        "v": "Shure SM7B"
+      }
+    ],
+    "gallery": [
+      "https://images.unsplash.com/photo-1518709268805-4e9042af9f23?auto=format&fit=crop&w=600&q=80",
+      "https://images.unsplash.com/photo-1514525253161-7a46d19cd819?auto=format&fit=crop&w=600&q=80"
+    ],
+    "upload": "No recent upload found.",
+    "game": "Not in a game right now.",
+    "recent": [
+      "iyennie updated profile banner",
+      "Curated Moretti playlist"
+    ],
+    "clip": "https://images.unsplash.com/photo-1518709268805-4e9042af9f23?auto=format&fit=crop&w=600&q=80",
+    "discordId": "714714156728582174"
+  },
+  "winter": {
+    "id": "winter",
+    "name": "Winter Moretti",
+    "shortName": "winwin ★",
+    "handle": "@badstellar",
+    "role": "MORETTI",
+    "branch": "cllein",
+    "lineage": "Cllein's Bloodline",
+    "status": "Do Not Disturb",
+    "accent": "#dc2626",
+    "avatar": "https://cdn.discordapp.com/avatars/908975925482385438/c49e6b15d70e2a2694550f7da003c164.png?size=512",
+    "banner": "https://cdn.discordapp.com/banners/908975925482385438/16184510c4c3577f8f7b6da6d1803152.png?size=1024",
+    "bio": "Cold demeanor, loyal heart. Cllein line.",
+    "views": 42190,
+    "song": {
+      "title": "Kiss Me Right",
+      "artist": "keshi",
+      "src": "",
+      "cover": "https://images.unsplash.com/photo-1511671782779-c97d3d27a1d4?auto=format&fit=crop&w=300&q=80",
+      "freq": 196
+    },
+    "socials": [
+      {
+        "name": "Discord",
+        "tag": "winter.moretti"
+      },
+      {
+        "name": "Instagram",
+        "tag": "@winter.moretti"
+      }
+    ],
+    "setup": [
+      {
+        "k": "Rig",
+        "v": "Custom Noir ITX Build"
+      },
+      {
+        "k": "Keyboard",
+        "v": "Keychron Q1 Pro"
+      }
+    ],
+    "gallery": [
+      "https://images.unsplash.com/photo-1478760329108-5c3ed9d495a0?auto=format&fit=crop&w=600&q=80"
+    ],
+    "upload": "Winter montage v2",
+    "game": "Not in a game right now.",
+    "recent": [
+      "Queued with Summer & Bren"
+    ],
+    "clip": "https://images.unsplash.com/photo-1478760329108-5c3ed9d495a0?auto=format&fit=crop&w=600&q=80",
+    "discordId": "908975925482385438"
+  },
+  "summer": {
+    "id": "summer",
+    "name": "Summer Moretti",
+    "shortName": "sumsum ꨄ",
+    "handle": "@youkisum",
+    "role": "MORETTI",
+    "branch": "cllein",
+    "lineage": "Cllein's Bloodline",
+    "status": "Offline",
+    "accent": "#ef4444",
+    "avatar": "https://cdn.discordapp.com/avatars/657444106238427136/db96cf2ba542e045276cdce5e90e0f9a.png?size=512",
+    "banner": "https://images.unsplash.com/photo-1507679799987-c73779587ccf?auto=format&fit=crop&w=1200&q=80",
+    "bio": "Golden hour energy in a midnight house.",
+    "views": 38910,
+    "song": {
+      "title": "CRIMSON SOLSTICE",
+      "artist": "Summer Moretti",
+      "src": "",
+      "cover": "https://images.unsplash.com/photo-1470225620780-dba8ba36b745?auto=format&fit=crop&w=300&q=80",
+      "freq": 220
+    },
+    "socials": [
+      {
+        "name": "Discord",
+        "tag": "summer.moretti"
+      },
+      {
+        "name": "TikTok",
+        "tag": "@summermoretti"
+      }
+    ],
+    "setup": [
+      {
+        "k": "Laptop",
+        "v": "MacBook Pro 16\" M3 Max"
+      }
+    ],
+    "gallery": [
+      "https://images.unsplash.com/photo-1507679799987-c73779587ccf?auto=format&fit=crop&w=600&q=80"
+    ],
+    "upload": "No recent upload found.",
+    "game": "Not in a game right now.",
+    "recent": [
+      "Shared new track in lounge"
+    ],
+    "clip": "https://images.unsplash.com/photo-1507679799987-c73779587ccf?auto=format&fit=crop&w=600&q=80",
+    "discordId": "657444106238427136"
+  },
+  "bren": {
+    "id": "bren",
+    "name": "Bren Moretti",
+    "shortName": "bren",
+    "handle": "@xuan.ngo1",
+    "role": "MORETTI",
+    "branch": "cllein",
+    "lineage": "Cllein's Bloodline",
+    "status": "Do Not Disturb",
+    "accent": "#dc2626",
+    "avatar": "https://cdn.discordapp.com/avatars/455188461289472015/91522d23b0fd1bbf69d6383e3d173daa.png?size=512",
+    "banner": "https://images.unsplash.com/photo-1533174072545-7a4b6ad7a6c3?auto=format&fit=crop&w=1200&q=80",
+    "bio": "All business when the cards hit the table.",
+    "views": 31450,
+    "song": {
+      "title": "ACE OF SPADES",
+      "artist": "Bren Moretti",
+      "src": "",
+      "cover": "https://images.unsplash.com/photo-1514525253161-7a46d19cd819?auto=format&fit=crop&w=300&q=80",
+      "freq": 164.81
+    },
+    "socials": [
+      {
+        "name": "Discord",
+        "tag": "bren.moretti"
+      },
+      {
+        "name": "Instagram",
+        "tag": "@bren.moretti"
+      }
+    ],
+    "setup": [
+      {
+        "k": "GPU",
+        "v": "RTX 4080 Super"
+      },
+      {
+        "k": "Monitor",
+        "v": "Alienware 360Hz"
+      }
+    ],
+    "gallery": [
+      "https://images.unsplash.com/photo-1533174072545-7a4b6ad7a6c3?auto=format&fit=crop&w=600&q=80"
+    ],
+    "upload": "Clutch Highlights #04",
+    "game": "Not in a game right now.",
+    "recent": [
+      "Won 3 straight matches"
+    ],
+    "clip": "https://images.unsplash.com/photo-1533174072545-7a4b6ad7a6c3?auto=format&fit=crop&w=600&q=80",
+    "discordId": "455188461289472015"
+  },
+  "rich": {
+    "id": "rich",
+    "name": "Rich Moretti",
+    "shortName": "Rich",
+    "handle": "@rich2creamy.",
+    "role": "MORETTI",
+    "branch": "cllein",
+    "lineage": "Cllein's Bloodline",
+    "status": "Do Not Disturb",
+    "accent": "#b91c1c",
+    "avatar": "https://cdn.discordapp.com/avatars/1322585024519999492/d9df353254fbac5338fa23f46abfb318.png?size=512",
+    "banner": "https://images.unsplash.com/photo-1492144534655-ae79c964c9d7?auto=format&fit=crop&w=1200&q=80",
+    "bio": "Family first. Everything else is business.",
+    "views": 29870,
+    "song": {
+      "title": "Guilty as Sin?",
+      "artist": "Taylor Swift",
+      "src": "",
+      "cover": "https://images.unsplash.com/photo-1493225457124-a3eb161ffa5f?auto=format&fit=crop&w=300&q=80",
+      "freq": 130.81
+    },
+    "socials": [
+      {
+        "name": "Discord",
+        "tag": "rich.moretti"
+      },
+      {
+        "name": "Instagram",
+        "tag": "@rich.moretti"
+      }
+    ],
+    "setup": [
+      {
+        "k": "Console",
+        "v": "PS5 Pro + DualSense Edge"
+      }
+    ],
+    "gallery": [
+      "https://images.unsplash.com/photo-1492144534655-ae79c964c9d7?auto=format&fit=crop&w=600&q=80"
+    ],
+    "upload": "Night Drive Clip",
+    "game": "Not in a game right now.",
+    "recent": [
+      "Online in voice channel"
+    ],
+    "clip": "https://images.unsplash.com/photo-1492144534655-ae79c964c9d7?auto=format&fit=crop&w=600&q=80",
+    "discordId": "1322585024519999492"
+  },
+  "tram": {
+    "id": "tram",
+    "name": "Tram Moretti",
+    "shortName": "Tram",
+    "handle": "@tramsmoke",
+    "role": "MORETTI",
+    "branch": "cllein",
+    "lineage": "Cllein's Bloodline",
+    "status": "Do Not Disturb",
+    "accent": "#dc2626",
+    "avatar": "https://cdn.discordapp.com/avatars/748526466152792154/5968ba3c3d814676bcb21d1d5aaaabe5.png?size=512",
+    "banner": "https://cdn.discordapp.com/banners/748526466152792154/18df898e793351501c0f09a4a70f2e10.png?size=1024",
+    "bio": "Quiet moves, loud results.",
+    "views": 26340,
+    "song": {
+      "title": "NOIR EXPRESS",
+      "artist": "Tram Moretti",
+      "src": "",
+      "cover": "https://images.unsplash.com/photo-1614613535308-eb5fbd3d2c17?auto=format&fit=crop&w=300&q=80",
+      "freq": 155.56
+    },
+    "socials": [
+      {
+        "name": "Discord",
+        "tag": "tram.moretti"
+      }
+    ],
+    "setup": [
+      {
+        "k": "Keyboard",
+        "v": "Custom 65% Crimson Aluminum"
+      }
+    ],
+    "gallery": [
+      "https://images.unsplash.com/photo-1519608487953-e999c86e7455?auto=format&fit=crop&w=600&q=80"
+    ],
+    "upload": "No recent upload found.",
+    "game": "ROBLOX",
+    "recent": [
+      "Updated status to DND"
+    ],
+    "clip": "https://images.unsplash.com/photo-1519608487953-e999c86e7455?auto=format&fit=crop&w=600&q=80",
+    "discordId": "748526466152792154"
+  },
+  "rai": {
+    "id": "rai",
+    "name": "Rai Moretti",
+    "shortName": "Rai",
+    "handle": "@rai.antichix",
+    "role": "MORETTI",
+    "branch": "cllein",
+    "lineage": "Cllein's Bloodline",
+    "status": "Do Not Disturb",
+    "accent": "#ef4444",
+    "avatar": "https://cdn.discordapp.com/avatars/1375824116392788029/0738e2c2debc9de549be734665178995.png?size=512",
+    "banner": "https://cdn.discordapp.com/banners/1375824116392788029/be65673ca6ce69c105389e472ba162ff.png?size=1024",
+    "bio": "Precision & loyalty. Cllein bloodline.",
+    "views": 27810,
+    "song": {
+      "title": "SHADOW DECK",
+      "artist": "Rai Moretti",
+      "src": "",
+      "cover": "https://images.unsplash.com/photo-1511671782779-c97d3d27a1d4?auto=format&fit=crop&w=300&q=80",
+      "freq": 185
+    },
+    "socials": [
+      {
+        "name": "Discord",
+        "tag": "rai.moretti"
+      },
+      {
+        "name": "TikTok",
+        "tag": "@raimoretti"
+      }
+    ],
+    "setup": [
+      {
+        "k": "Mouse",
+        "v": "Finalmouse UltralightX"
+      }
+    ],
+    "gallery": [
+      "https://images.unsplash.com/photo-1504639725590-34d0984388bd?auto=format&fit=crop&w=600&q=80"
+    ],
+    "upload": "Late night stream VOD",
+    "game": "Not in a game right now.",
+    "recent": [
+      "In party with Pasipik"
+    ],
+    "clip": "https://images.unsplash.com/photo-1504639725590-34d0984388bd?auto=format&fit=crop&w=600&q=80",
+    "discordId": "1375824116392788029"
+  },
+  "pasipik": {
+    "id": "pasipik",
+    "name": "Pasipik Moretti",
+    "shortName": "Pasipik",
+    "handle": "@mr.simpaticoo",
+    "role": "MORETTI",
+    "branch": "cllein",
+    "lineage": "Cllein's Bloodline · Anchor",
+    "status": "Offline",
+    "accent": "#dc2626",
+    "avatar": "https://cdn.discordapp.com/avatars/898353688672874507/14fb0881c1a94709ec04d1ee8e449862.png?size=512",
+    "banner": "https://images.unsplash.com/photo-1518837695005-2083093ee35b?auto=format&fit=crop&w=1200&q=80",
+    "bio": "Deep waters, steady foundation. Cllein line.",
+    "views": 34120,
+    "song": {
+      "title": "PACIFIC NOIR",
+      "artist": "Pasipik Moretti",
+      "src": "",
+      "cover": "https://images.unsplash.com/photo-1470225620780-dba8ba36b745?auto=format&fit=crop&w=300&q=80",
+      "freq": 138.59
+    },
+    "socials": [
+      {
+        "name": "Discord",
+        "tag": "pasipik.moretti"
+      },
+      {
+        "name": "Instagram",
+        "tag": "@pasipik.moretti"
+      }
+    ],
+    "setup": [
+      {
+        "k": "Audio",
+        "v": "Sennheiser HD 800S"
+      },
+      {
+        "k": "Mic",
+        "v": "Elgato Wave DX"
+      }
+    ],
+    "gallery": [
+      "https://images.unsplash.com/photo-1518837695005-2083093ee35b?auto=format&fit=crop&w=600&q=80"
+    ],
+    "upload": "Pacific Sessions #01",
+    "game": "Not in a game right now.",
+    "recent": [
+      "Joined Moretti HQ"
+    ],
+    "clip": "https://images.unsplash.com/photo-1518837695005-2083093ee35b?auto=format&fit=crop&w=600&q=80",
+    "discordId": "898353688672874507"
+  },
+  "yoshi": {
+    "id": "yoshi",
+    "name": "Yoshi Moretti",
+    "shortName": "Yoshi",
+    "handle": "@yoshi.dgaf",
+    "role": "MORETTI",
+    "branch": "iyennie",
+    "lineage": "Iyennie's Bloodline",
+    "status": "Offline",
+    "accent": "#e11d48",
+    "avatar": "https://cdn.discordapp.com/avatars/459327407766372352/61a7e445f6bb89555a58540cd6e4c555.png?size=512",
+    "banner": "https://images.unsplash.com/photo-1514525253161-7a46d19cd819?auto=format&fit=crop&w=1200&q=80",
+    "bio": "Iyennie bloodline. Loyalty over everything.",
+    "views": 36500,
+    "song": {
+      "title": "TOKYO CRIMSON",
+      "artist": "Yoshi Moretti",
+      "src": "",
+      "cover": "https://images.unsplash.com/photo-1614613535308-eb5fbd3d2c17?auto=format&fit=crop&w=300&q=80",
+      "freq": 207.65
+    },
+    "socials": [
+      {
+        "name": "Discord",
+        "tag": "yoshi.moretti"
+      },
+      {
+        "name": "Instagram",
+        "tag": "@yoshi.moretti"
+      }
+    ],
+    "setup": [
+      {
+        "k": "GPU",
+        "v": "RTX 4070 Ti Super"
+      },
+      {
+        "k": "Mouse",
+        "v": "Pulsar X2V2"
+      }
+    ],
+    "gallery": [
+      "https://images.unsplash.com/photo-1514525253161-7a46d19cd819?auto=format&fit=crop&w=600&q=80"
+    ],
+    "upload": "No recent upload found.",
+    "game": "Not in a game right now.",
+    "recent": [
+      "Active in Iyennie squad"
+    ],
+    "clip": "https://images.unsplash.com/photo-1514525253161-7a46d19cd819?auto=format&fit=crop&w=600&q=80",
+    "discordId": "459327407766372352"
+  },
+  "andi": {
+    "id": "andi",
+    "name": "Andi Moretti",
+    "shortName": "Andi",
+    "handle": "@sze_raff",
+    "role": "MORETTI",
+    "branch": "iyennie",
+    "lineage": "Iyennie's Bloodline",
+    "status": "Idle",
+    "accent": "#f43f5e",
+    "avatar": "https://cdn.discordapp.com/avatars/721214759059324958/51591956234afadf698fb9f4fe1f4164.png?size=512",
+    "banner": "https://cdn.discordapp.com/banners/721214759059324958/a_eed23bbec519b58882aa522730c09ed0.gif?size=1024",
+    "bio": "Keep the circle tight and the standards high.",
+    "views": 33210,
+    "song": {
+      "title": "ROSE & DAGGER",
+      "artist": "Andi Moretti",
+      "src": "",
+      "cover": "https://images.unsplash.com/photo-1493225457124-a3eb161ffa5f?auto=format&fit=crop&w=300&q=80",
+      "freq": 233.08
+    },
+    "socials": [
+      {
+        "name": "Discord",
+        "tag": "andi.moretti"
+      },
+      {
+        "name": "TikTok",
+        "tag": "@andimoretti"
+      }
+    ],
+    "setup": [
+      {
+        "k": "Display",
+        "v": "LG UltraGear 27\" 240Hz"
+      }
+    ],
+    "gallery": [
+      "https://images.unsplash.com/photo-1518709268805-4e9042af9f23?auto=format&fit=crop&w=600&q=80"
+    ],
+    "upload": "Lookbook Snippet",
+    "game": "Not in a game right now.",
+    "recent": [
+      "Updated profile bio"
+    ],
+    "clip": "https://images.unsplash.com/photo-1518709268805-4e9042af9f23?auto=format&fit=crop&w=600&q=80",
+    "discordId": "721214759059324958"
+  },
+  "denver": {
+    "id": "denver",
+    "name": "Denver Moretti",
+    "shortName": "den",
+    "handle": "@0x646e7672",
+    "role": "MORETTI",
+    "branch": "iyennie",
+    "lineage": "Iyennie's Bloodline",
+    "status": "Offline",
+    "accent": "#e11d48",
+    "avatar": "https://cdn.discordapp.com/guilds/1560092850929016893/users/1351488243325210634/avatars/76adc7eb898d37e195adc54646d7768d.png?size=512",
+    "banner": "https://cdn.discordapp.com/banners/1351488243325210634/6bfaaa102feda69a0803e9b260d287f3.png?size=1024",
+    "bio": "Always ten steps ahead. Iyennie line.",
+    "views": 31890,
+    "song": {
+      "title": "MILE HIGH NOIR",
+      "artist": "Denver Moretti",
+      "src": "",
+      "cover": "https://images.unsplash.com/photo-1511671782779-c97d3d27a1d4?auto=format&fit=crop&w=300&q=80",
+      "freq": 164.81
+    },
+    "socials": [
+      {
+        "name": "Discord",
+        "tag": "denver.moretti"
+      },
+      {
+        "name": "Instagram",
+        "tag": "@denver.moretti"
+      }
+    ],
+    "setup": [
+      {
+        "k": "CPU",
+        "v": "Intel i9-14900K"
+      },
+      {
+        "k": "GPU",
+        "v": "RTX 4080"
+      }
+    ],
+    "gallery": [
+      "https://images.unsplash.com/photo-1485846234645-a62644f84728?auto=format&fit=crop&w=600&q=80"
+    ],
+    "upload": "No recent upload found.",
+    "game": "Not in a game right now.",
+    "recent": [
+      "Online with Aje"
+    ],
+    "clip": "https://images.unsplash.com/photo-1485846234645-a62644f84728?auto=format&fit=crop&w=600&q=80",
+    "discordId": "1351488243325210634"
+  },
+  "aje": {
+    "id": "aje",
+    "name": "Aje Moretti",
+    "shortName": "ja",
+    "handle": "@barbie.jaaa",
+    "role": "MORETTI",
+    "branch": "iyennie",
+    "lineage": "Iyennie's Bloodline · Anchor",
+    "status": "Online",
+    "accent": "#e11d48",
+    "avatar": "https://cdn.discordapp.com/avatars/866230422827171840/ccc76a1a1b0537939eaabbe86d48385b.png?size=512",
+    "banner": "https://images.unsplash.com/photo-1511193311914-0346f16efe90?auto=format&fit=crop&w=1200&q=80",
+    "bio": "Heart of the Iyennie line. Family first.",
+    "views": 35440,
+    "song": {
+      "title": "Thinking Of You",
+      "artist": "Katy Perry",
+      "src": "",
+      "cover": "https://images.unsplash.com/photo-1470225620780-dba8ba36b745?auto=format&fit=crop&w=300&q=80",
+      "freq": 196
+    },
+    "socials": [
+      {
+        "name": "Discord",
+        "tag": "aje.moretti"
+      },
+      {
+        "name": "Instagram",
+        "tag": "@aje.moretti"
+      },
+      {
+        "name": "TikTok",
+        "tag": "@ajemoretti"
+      }
+    ],
+    "setup": [
+      {
+        "k": "Setup",
+        "v": "Dual-PC Streaming Rig"
+      },
+      {
+        "k": "Mic",
+        "v": "Electro-Voice RE20"
+      }
+    ],
+    "gallery": [
+      "https://images.unsplash.com/photo-1511193311914-0346f16efe90?auto=format&fit=crop&w=600&q=80"
+    ],
+    "upload": "Moretti Family Highlight",
+    "game": "Not in a game right now.",
+    "recent": [
+      "Hanging out in family room"
+    ],
+    "clip": "https://images.unsplash.com/photo-1511193311914-0346f16efe90?auto=format&fit=crop&w=600&q=80",
+    "discordId": "866230422827171840"
+  }
+}

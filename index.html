@@ -1,0 +1,2052 @@
+<!DOCTYPE html>
+<html lang="en">
+<head>
+  <meta charset="UTF-8" />
+  <meta name="viewport" content="width=device-width, initial-scale=1.0" />
+  <title>MORETTI — Family Tree &amp; Member Profiles</title>
+  <meta name="description" content="Family first. Everything else is business. Official Moretti Family bloodline roster &amp; member profiles." />
+
+  <!-- Open Graph / Social Share Meta Tags -->
+  <meta property="og:type" content="website" />
+  <meta property="og:title" content="MORETTI FAMILY — Official Roster" />
+  <meta property="og:description" content="Family first. Everything else is business." />
+  <meta property="og:image" content="./assets/og-preview.jpg" />
+  <meta name="twitter:card" content="summary_large_image" />
+  <meta name="twitter:title" content="MORETTI FAMILY — Official Roster" />
+  <meta name="twitter:description" content="Family first. Everything else is business." />
+
+  <script src="https://cdn.tailwindcss.com"></script>
+  <link rel="preconnect" href="https://fonts.googleapis.com">
+  <link rel="preconnect" href="https://fonts.gstatic.com" crossorigin>
+  <link href="https://fonts.googleapis.com/css2?family=Cinzel:wght@600;700;800&family=Inter:wght@300;400;500;600;700;800&family=JetBrains+Mono:wght@400;500;600&display=swap" rel="stylesheet">
+  <style>
+    :root {
+      --accent: #dc2626;
+      --accent-glow: rgba(220, 38, 38, 0.35);
+      --bg-base: #070708;
+      --surface: #0e0e11;
+      --surface-2: #141418;
+      --border: rgba(255, 255, 255, 0.08);
+    }
+
+    * { box-sizing: border-box; }
+
+    body {
+      margin: 0;
+      background-color: var(--bg-base);
+      color: #f4f4f6;
+      font-family: 'Inter', sans-serif;
+      overflow-x: hidden;
+      min-height: 100vh;
+    }
+
+    .font-crest { font-family: 'Cinzel', serif; }
+    .font-mono-code { font-family: 'JetBrains Mono', monospace; }
+
+    /* Moving Playing Cards Canvas */
+    #cardsCanvas {
+      position: fixed;
+      inset: 0;
+      width: 100%;
+      height: 100%;
+      pointer-events: none;
+      z-index: 0;
+    }
+
+    .vignette-overlay {
+      position: fixed;
+      inset: 0;
+      background:
+        radial-gradient(circle at 50% 15%, rgba(220, 38, 38, 0.08), transparent 55%),
+        radial-gradient(circle at center, transparent 35%, rgba(4, 4, 5, 0.86) 100%);
+      pointer-events: none;
+      z-index: 1;
+    }
+
+    /* Glass Panels */
+    .glass-panel {
+      background: rgba(14, 14, 18, 0.78);
+      backdrop-filter: blur(18px);
+      -webkit-backdrop-filter: blur(18px);
+      border: 1px solid var(--border);
+      box-shadow: 0 20px 50px rgba(0, 0, 0, 0.65);
+    }
+
+    .glass-card {
+      background: rgba(17, 17, 21, 0.82);
+      backdrop-filter: blur(14px);
+      -webkit-backdrop-filter: blur(14px);
+      border: 1px solid rgba(255, 255, 255, 0.07);
+      transition: transform 0.22s ease, border-color 0.22s ease, box-shadow 0.22s ease;
+    }
+
+    .glass-card:hover {
+      border-color: rgba(220, 38, 38, 0.5);
+      box-shadow: 0 12px 32px rgba(220, 38, 38, 0.16);
+    }
+
+    /* Square Member Tile */
+    .square-tile {
+      aspect-ratio: 1 / 1;
+      background: linear-gradient(160deg, rgba(22, 22, 27, 0.88), rgba(11, 11, 14, 0.94));
+      border: 1px solid rgba(255, 255, 255, 0.08);
+      border-radius: 16px;
+      display: flex;
+      flex-direction: column;
+      align-items: center;
+      justify-content: center;
+      padding: 0.75rem;
+      position: relative;
+      cursor: pointer;
+      transition: all 0.24s cubic-bezier(0.22, 1, 0.36, 1);
+      overflow: hidden;
+      text-align: center;
+    }
+
+    .square-tile::before {
+      content: "";
+      position: absolute;
+      inset: 0;
+      background: radial-gradient(circle at 50% 0%, var(--tile-accent, rgba(220, 38, 38, 0.22)), transparent 70%);
+      opacity: 0;
+      transition: opacity 0.25s ease;
+      pointer-events: none;
+    }
+
+    .square-tile:hover {
+      transform: translateY(-4px) scale(1.02);
+      border-color: var(--tile-border, rgba(220, 38, 38, 0.65));
+      box-shadow: 0 14px 30px rgba(0, 0, 0, 0.65), 0 0 22px var(--tile-glow, rgba(220, 38, 38, 0.22));
+    }
+
+    .square-tile:hover::before {
+      opacity: 1;
+    }
+
+    /* Glowing Avatar Ring */
+    .avatar-ring {
+      position: relative;
+      border-radius: 9999px;
+      padding: 2.5px;
+      background: conic-gradient(from 0deg, var(--ring-color, #dc2626), #ffffff, var(--ring-color, #dc2626), #27272a, var(--ring-color, #dc2626));
+      box-shadow: 0 0 18px var(--ring-glow, rgba(220, 38, 38, 0.4));
+    }
+
+    /* Tree Connectors */
+    .tree-stem {
+      width: 2px;
+      background: linear-gradient(180deg, rgba(220, 38, 38, 0.75), rgba(220, 38, 38, 0.25));
+      margin: 0 auto;
+    }
+
+    .tree-crossbar {
+      height: 2px;
+      background: linear-gradient(90deg, rgba(220, 38, 38, 0.2), rgba(220, 38, 38, 0.7), rgba(220, 38, 38, 0.2));
+    }
+
+    /* Custom Scrollbar */
+    ::-webkit-scrollbar { width: 6px; height: 6px; }
+    ::-webkit-scrollbar-track { background: #09090b; }
+    ::-webkit-scrollbar-thumb { background: #27272a; border-radius: 999px; }
+    ::-webkit-scrollbar-thumb:hover { background: #dc2626; }
+
+    /* Range Input */
+    input[type="range"] {
+      -webkit-appearance: none;
+      appearance: none;
+      background: rgba(255, 255, 255, 0.14);
+      height: 4px;
+      border-radius: 999px;
+      outline: none;
+    }
+    input[type="range"]::-webkit-slider-thumb {
+      -webkit-appearance: none;
+      appearance: none;
+      width: 12px;
+      height: 12px;
+      border-radius: 50%;
+      background: #ffffff;
+      cursor: pointer;
+      box-shadow: 0 0 8px rgba(255, 255, 255, 0.6);
+    }
+  </style>
+</head>
+<body class="antialiased selection:bg-red-600 selection:text-white">
+
+  <!-- Animated Playing Cards Background -->
+  <canvas id="cardsCanvas"></canvas>
+  <div class="vignette-overlay"></div>
+
+  <!-- =========================================================
+       VIEW 1: HOMEPAGE — MORETTI FAMILY TREE ROSTER
+  ========================================================= -->
+  <main id="homeView" class="relative z-10 max-w-6xl mx-auto px-4 sm:px-6 pt-8 pb-16">
+    <!-- Top Crest Header -->
+    <header class="text-center mb-10">
+      <div class="inline-flex items-center gap-2 px-3.5 py-1 rounded-full bg-red-950/50 border border-red-500/30 text-red-400 text-[11px] font-mono-code tracking-[0.22em] uppercase mb-3">
+        <span>♠</span>
+        <span>EST. MORETTI SYNDICATE</span>
+        <span>♥</span>
+      </div>
+      <h1 class="font-crest text-3xl sm:text-5xl font-extrabold tracking-[0.14em] text-white drop-shadow-[0_4px_24px_rgba(220,38,38,0.35)]">
+        MORETTI FAMILY
+      </h1>
+      <p class="mt-2.5 text-sm sm:text-base text-zinc-300 font-medium tracking-wide italic">
+        “Family first. Everything else is business.”
+      </p>
+      <p class="mt-1.5 text-[11px] font-mono-code text-zinc-500">
+        Select any member tile to preview profile &amp; enter dashboard
+      </p>
+    </header>
+
+    <!-- TWO-COLUMN SIDE-BY-SIDE FAMILY TREE -->
+    <div class="grid grid-cols-1 lg:grid-cols-2 gap-8 lg:gap-10 items-start">
+
+      <!-- LEFT TREE: CLLEIN MORETTI (FOUNDER) -->
+      <section class="glass-panel rounded-2xl p-5 sm:p-6 relative">
+        <div class="flex items-center justify-between mb-4">
+          <span class="text-[10px] font-mono-code uppercase tracking-widest text-red-400 bg-red-950/60 border border-red-500/30 px-2.5 py-0.5 rounded-full">
+            ♛ Founder Line
+          </span>
+          <span class="text-[11px] font-mono-code text-zinc-500">7 Bloodline</span>
+        </div>
+
+        <!-- Founder Square Box -->
+        <div class="flex justify-center">
+          <div id="founderNode" class="w-36 sm:w-40"></div>
+        </div>
+
+        <!-- Vertical Stem from Cllein to Gaken -->
+        <div class="tree-stem h-5"></div>
+
+        <!-- Gaken Square Box (Directly under Cllein, above Babies) -->
+        <div class="flex justify-center">
+          <div id="gakenNode" class="w-32 sm:w-36"></div>
+        </div>
+
+        <!-- Tree Connector Stem from Gaken to Babies -->
+        <div class="tree-stem h-5"></div>
+        <div class="tree-crossbar w-4/5 mx-auto"></div>
+        <div class="grid grid-cols-3 w-4/5 mx-auto">
+          <div class="tree-stem h-4"></div>
+          <div class="tree-stem h-4"></div>
+          <div class="tree-stem h-4"></div>
+        </div>
+
+        <!-- 6 Kids in 3x2 Square Grid -->
+        <div id="clleinKidsGrid" class="grid grid-cols-3 gap-2.5 sm:gap-3.5"></div>
+
+        <!-- Centered Connector + Pasipik Moretti in the Middle -->
+        <div class="tree-stem h-5"></div>
+        <div class="grid grid-cols-3 gap-2.5 sm:gap-3.5">
+          <div></div>
+          <div id="pasipikNode"></div>
+          <div></div>
+        </div>
+      </section>
+
+      <!-- RIGHT TREE: IYENNIE MORETTI (CO-FOUNDER) -->
+      <section class="glass-panel rounded-2xl p-5 sm:p-6 relative">
+        <div class="flex items-center justify-between mb-4">
+          <span class="text-[10px] font-mono-code uppercase tracking-widest text-rose-300 bg-rose-950/60 border border-rose-400/30 px-2.5 py-0.5 rounded-full">
+            ♛ Co-Founder Line
+          </span>
+          <span class="text-[11px] font-mono-code text-zinc-500">4 Bloodline</span>
+        </div>
+
+        <!-- Co-Founder Square Box -->
+        <div class="flex justify-center">
+          <div id="coFounderNode" class="w-36 sm:w-40"></div>
+        </div>
+
+        <!-- Tree Connector Stem -->
+        <div class="tree-stem h-6"></div>
+        <div class="tree-crossbar w-4/5 mx-auto"></div>
+        <div class="grid grid-cols-3 w-4/5 mx-auto">
+          <div class="tree-stem h-4"></div>
+          <div class="tree-stem h-4"></div>
+          <div class="tree-stem h-4"></div>
+        </div>
+
+        <!-- 3 Kids in 3x1 Square Grid -->
+        <div id="iyennieKidsGrid" class="grid grid-cols-3 gap-2.5 sm:gap-3.5"></div>
+
+        <!-- Centered Connector + Aje Moretti in the Middle -->
+        <div class="tree-stem h-5"></div>
+        <div class="grid grid-cols-3 gap-2.5 sm:gap-3.5">
+          <div></div>
+          <div id="ajeNode"></div>
+          <div></div>
+        </div>
+      </section>
+
+    </div>
+
+    <!-- Bottom Footer -->
+    <footer class="mt-12 text-center text-xs text-zinc-500 font-mono-code flex flex-col sm:flex-row items-center justify-center gap-3">
+      <span>MORETTI FAMILY ARCHIVE · ALL RIGHTS RESERVED</span>
+      <span class="hidden sm:inline">•</span>
+      <button onclick="exportRosterJSON()" class="text-zinc-400 hover:text-red-400 underline underline-offset-4 transition">
+        Export roster.json for GitHub
+      </button>
+    </footer>
+  </main>
+
+  <!-- =========================================================
+       PROFILE PREVIEW MODAL (GATED ENTRY SPLASH OVER HOMEPAGE)
+  ========================================================= -->
+  <div id="previewModal" class="fixed inset-0 z-40 hidden items-center justify-center p-4 bg-black/80 backdrop-blur-md transition-opacity duration-300">
+    <div id="previewBackdrop" class="absolute inset-0"></div>
+
+    <div id="previewCard" class="relative z-10 w-full max-w-sm rounded-2xl overflow-hidden bg-[#0c0c0f] border border-white/15 shadow-[0_25px_70px_rgba(0,0,0,0.95)] text-center transform transition-all duration-300 scale-95 opacity-0">
+      <button onclick="closePreviewModal(event)" title="Back to Family Tree (Esc)" class="absolute top-3 right-3 z-20 w-8 h-8 rounded-full bg-black/60 hover:bg-red-600/80 border border-white/15 text-zinc-300 hover:text-white flex items-center justify-center text-sm transition">
+        ✕
+      </button>
+
+      <div id="previewBanner" class="h-28 w-full bg-cover bg-center relative" style="background-image: linear-gradient(135deg, #2a0808, #0c0c0f);">
+        <div class="absolute inset-0 bg-gradient-to-b from-black/20 via-black/40 to-[#0c0c0f]"></div>
+        <div class="absolute top-3 left-3 px-2.5 py-0.5 rounded-full bg-black/65 border border-white/10 text-[10px] font-mono-code uppercase tracking-wider text-zinc-300" id="previewRolePill">
+          MORETTI
+        </div>
+      </div>
+
+      <div class="relative -mt-12 flex justify-center">
+        <div id="previewAvatarRing" class="avatar-ring w-24 h-24">
+          <img id="previewAvatar" src="" alt="Avatar" class="w-full h-full object-cover rounded-full bg-zinc-900" />
+        </div>
+      </div>
+
+      <div class="px-6 pt-3 pb-6">
+        <h2 id="previewName" class="text-xl font-bold text-white tracking-tight">Member Name</h2>
+        <p id="previewHandle" class="text-xs font-mono-code text-zinc-400 mt-0.5">@handle</p>
+        <p id="previewLineage" class="text-[11px] text-zinc-500 mt-2">Moretti Bloodline</p>
+
+        <button id="enterProfileBtn" onclick="enterMemberDashboard()" class="mt-5 w-full py-2.5 px-5 rounded-xl bg-white hover:bg-zinc-200 text-black font-semibold text-sm flex items-center justify-center gap-2 shadow-[0_0_25px_rgba(255,255,255,0.22)] transition transform active:scale-95">
+          <span>✨</span>
+          <span>Enter profile →</span>
+        </button>
+
+        <p class="mt-3 text-[11px] font-mono-code text-zinc-500">
+          Click button · or press <span class="text-zinc-300">Enter</span>
+        </p>
+      </div>
+    </div>
+  </div>
+
+  <!-- =========================================================
+       VIEW 2: FULL 3-COLUMN MEMBER PROFILE DASHBOARD
+  ========================================================= -->
+  <section id="dashboardView" class="relative z-10 hidden min-h-screen max-w-[1380px] mx-auto px-3 sm:px-6 py-5">
+    <!-- Top Utility Bar -->
+    <div class="flex flex-wrap items-center justify-between gap-3 mb-4">
+      <button onclick="returnToFamilyTree()" class="inline-flex items-center gap-2 px-3.5 py-2 rounded-xl glass-card text-xs font-mono-code text-zinc-200 hover:text-white">
+        <span>←</span>
+        <span>Family Tree</span>
+      </button>
+
+      <div class="flex items-center gap-2">
+        <span class="hidden sm:inline text-[11px] font-mono-code text-zinc-500 italic">“Family first. Everything else is business.”</span>
+        <button onclick="openCustomizeModal()" class="inline-flex items-center gap-1.5 px-3.5 py-2 rounded-xl bg-red-600/20 hover:bg-red-600/35 border border-red-500/40 text-red-200 text-xs font-mono-code transition">
+          <span>✎</span>
+          <span>Edit &amp; Export</span>
+        </button>
+      </div>
+    </div>
+
+    <!-- 3-Column Bento Grid -->
+    <div class="grid grid-cols-1 lg:grid-cols-12 gap-4 items-start">
+
+      <!-- LEFT SIDEBAR (3 Cols) -->
+      <aside class="lg:col-span-3 glass-panel rounded-2xl p-4 flex flex-col justify-between space-y-5">
+        <div>
+          <div class="flex items-center gap-3 pb-4 border-b border-white/10">
+            <div class="avatar-ring w-11 h-11 shrink-0" id="sideAvatarRing">
+              <img id="sideAvatar" src="" alt="" class="w-full h-full rounded-full object-cover bg-zinc-900" />
+            </div>
+            <div class="min-w-0">
+              <p id="sideName" class="text-sm font-bold text-white truncate">Name</p>
+              <p id="sideHandle" class="text-[11px] font-mono-code text-zinc-400 truncate">@handle</p>
+              <div class="flex items-center gap-1.5 mt-0.5">
+                <span id="sideStatusDot" class="w-2 h-2 rounded-full bg-emerald-400"></span>
+                <span id="sideStatusText" class="text-[10px] font-mono-code text-zinc-400">Online</span>
+              </div>
+            </div>
+          </div>
+
+          <nav class="mt-4 space-y-1" id="sideNav">
+            <button data-tab="profile" onclick="switchDashTab('profile')" class="dash-nav-btn w-full flex items-center gap-3 px-3 py-2.5 rounded-xl text-xs font-medium bg-white/10 text-white border border-white/10 transition">
+              <span>⌂</span><span>Profile</span>
+            </button>
+            <button data-tab="activity" onclick="switchDashTab('activity')" class="dash-nav-btn w-full flex items-center gap-3 px-3 py-2.5 rounded-xl text-xs font-medium text-zinc-400 hover:text-white hover:bg-white/5 transition">
+              <span>∿</span><span>Activity</span>
+            </button>
+            <button data-tab="socials" onclick="switchDashTab('socials')" class="dash-nav-btn w-full flex items-center gap-3 px-3 py-2.5 rounded-xl text-xs font-medium text-zinc-400 hover:text-white hover:bg-white/5 transition">
+              <span>◈</span><span>Socials</span>
+            </button>
+            <button data-tab="setup" onclick="switchDashTab('setup')" class="dash-nav-btn w-full flex items-center gap-3 px-3 py-2.5 rounded-xl text-xs font-medium text-zinc-400 hover:text-white hover:bg-white/5 transition">
+              <span>⚙</span><span>Setup / Peripherals</span>
+            </button>
+            <button data-tab="gallery" onclick="switchDashTab('gallery')" class="dash-nav-btn w-full flex items-center gap-3 px-3 py-2.5 rounded-xl text-xs font-medium text-zinc-400 hover:text-white hover:bg-white/5 transition">
+              <span>▣</span><span>Gallery</span>
+            </button>
+          </nav>
+
+          <div class="mt-5 pt-4 border-t border-white/10">
+            <p class="text-[10px] font-mono-code uppercase tracking-wider text-zinc-500 mb-2.5">Moretti Bloodline</p>
+            <div id="quickMemberSwitcher" class="flex flex-wrap gap-1.5"></div>
+          </div>
+        </div>
+
+        <div class="pt-4 border-t border-white/10">
+          <p class="text-[10px] font-mono-code uppercase tracking-widest text-zinc-500 leading-relaxed">
+            FAMILY FIRST.<br/>EVERYTHING ELSE IS BUSINESS.
+          </p>
+        </div>
+      </aside>
+
+      <!-- CENTER COLUMN (6 Cols) -->
+      <div class="lg:col-span-6 space-y-4">
+        <div class="glass-panel rounded-2xl overflow-hidden">
+          <div id="heroBanner" class="h-44 sm:h-52 w-full bg-cover bg-center relative">
+            <div class="absolute inset-0 bg-gradient-to-t from-[#0e0e11] via-[#0e0e11]/45 to-transparent"></div>
+            <div class="absolute top-3.5 right-3.5 px-2.5 py-1 rounded-lg bg-black/60 backdrop-blur border border-white/10 text-[10px] font-mono-code text-zinc-300" id="heroLineageBadge">
+              MORETTI SYNDICATE
+            </div>
+          </div>
+
+          <div class="px-5 sm:px-6 pb-6 -mt-14 relative">
+            <div class="flex flex-col sm:flex-row sm:items-end justify-between gap-4">
+              <div class="flex items-end gap-4">
+                <div class="avatar-ring w-24 h-24 sm:w-28 sm:h-28 shrink-0" id="heroAvatarRing">
+                  <img id="heroAvatar" src="" alt="" class="w-full h-full rounded-full object-cover bg-zinc-900" />
+                </div>
+                <div class="pb-1">
+                  <span id="heroRoleBadge" class="inline-block px-2.5 py-0.5 rounded-md bg-red-600/20 border border-red-500/40 text-red-300 text-[10px] font-mono-code uppercase tracking-wider mb-1.5">
+                    ♛ MORETTI
+                  </span>
+                  <h1 id="heroName" class="text-2xl sm:text-3xl font-extrabold text-white tracking-tight leading-none">
+                    Member Name
+                  </h1>
+                  <p id="heroHandle" class="text-xs font-mono-code text-zinc-400 mt-1">@handle</p>
+                </div>
+              </div>
+
+              <div class="grid grid-cols-3 gap-2 sm:gap-3 bg-black/45 border border-white/10 rounded-xl px-3.5 py-2.5 text-center">
+                <div>
+                  <p id="statViews" class="text-sm font-bold text-white font-mono-code">0</p>
+                  <p class="text-[9px] font-mono-code uppercase tracking-wider text-zinc-500">Views</p>
+                </div>
+                <div class="border-x border-white/10 px-2">
+                  <p id="statStatus" class="text-sm font-bold text-emerald-400 font-mono-code">Online</p>
+                  <p class="text-[9px] font-mono-code uppercase tracking-wider text-zinc-500">Status</p>
+                </div>
+                <div>
+                  <p id="statActivities" class="text-sm font-bold text-white font-mono-code">2</p>
+                  <p class="text-[9px] font-mono-code uppercase tracking-wider text-zinc-500">Active</p>
+                </div>
+              </div>
+            </div>
+
+            <p id="heroBio" class="mt-4 text-xs sm:text-sm text-zinc-300 leading-relaxed">
+              Member bio goes here.
+            </p>
+
+            <div id="heroSocialRow" class="mt-4 flex flex-wrap items-center gap-2"></div>
+          </div>
+        </div>
+
+        <!-- NOW PLAYING AUDIO BAR -->
+        <div class="glass-panel rounded-2xl p-4 flex items-center gap-3.5">
+          <img id="audioCover" src="" alt="Track" class="w-12 h-12 rounded-xl object-cover border border-white/10 shrink-0 bg-zinc-900" />
+          <div class="flex-1 min-w-0">
+            <div class="flex items-center justify-between gap-2">
+              <p class="text-[10px] font-mono-code uppercase tracking-widest text-red-400">Now Playing</p>
+              <span id="audioTime" class="text-[10px] font-mono-code text-zinc-400">0:00 / 3:44</span>
+            </div>
+            <p id="audioTitle" class="text-xs sm:text-sm font-bold text-white truncate mt-0.5">Track Title</p>
+            <p id="audioArtist" class="text-[11px] text-zinc-400 truncate">Artist</p>
+            <input id="audioProgress" type="range" min="0" max="100" value="18" class="w-full mt-1.5" oninput="scrubAudio(this.value)" />
+          </div>
+          <button id="audioPlayBtn" onclick="toggleAudioPlay()" class="w-10 h-10 rounded-full bg-white hover:bg-zinc-200 text-black flex items-center justify-center font-bold text-sm shrink-0 shadow-lg transition">
+            ▶
+          </button>
+        </div>
+
+        <!-- DYNAMIC TAB CONTENT CARD -->
+        <div id="dashTabContent" class="glass-panel rounded-2xl p-5"></div>
+      </div>
+
+      <!-- RIGHT WIDGETS COLUMN (3 Cols) -->
+      <aside class="lg:col-span-3 space-y-4">
+        <div class="glass-panel rounded-2xl p-4">
+          <div class="flex items-center justify-between mb-2">
+            <span class="text-[10px] font-mono-code uppercase tracking-widest text-zinc-400">❐ New Upload</span>
+            <span class="w-2 h-2 rounded-full bg-red-500 animate-pulse"></span>
+          </div>
+          <p id="widgetUpload" class="text-xs text-zinc-300 bg-black/40 border border-white/5 rounded-xl p-3 font-mono-code">
+            No recent upload found.
+          </p>
+        </div>
+
+        <div class="glass-panel rounded-2xl p-4">
+          <div class="flex items-center justify-between mb-2">
+            <span class="text-xs font-bold text-white">Currently Playing</span>
+            <span class="text-[10px] font-mono-code text-red-400">ACTIVITY</span>
+          </div>
+          <div class="bg-black/40 border border-white/5 rounded-xl p-3">
+            <p id="widgetGame" class="text-xs font-semibold text-zinc-200">Not in a game right now.</p>
+            <p id="widgetGameSub" class="text-[11px] font-mono-code text-zinc-500 mt-1">Idle · Moretti Lounge</p>
+          </div>
+        </div>
+
+        <div class="glass-panel rounded-2xl p-4">
+          <div class="flex items-center justify-between mb-1">
+            <span class="text-xs font-bold text-white">Recent Activity</span>
+            <span class="text-zinc-500 text-xs">∿</span>
+          </div>
+          <p class="text-[9px] font-mono-code uppercase tracking-wider text-zinc-500 mb-2.5">Kept for 6 hours</p>
+          <div id="widgetRecentList" class="space-y-2 text-xs text-zinc-300"></div>
+        </div>
+
+        <div class="glass-panel rounded-2xl overflow-hidden group">
+          <div class="relative h-36 bg-zinc-900">
+            <img id="widgetClipImg" src="" alt="Clip" class="w-full h-full object-cover opacity-85 group-hover:scale-105 transition duration-500" />
+            <div class="absolute inset-0 bg-gradient-to-t from-black/85 via-black/20 to-transparent"></div>
+            <div class="absolute bottom-2.5 left-3 right-3 flex items-center justify-between">
+              <span id="widgetClipLabel" class="text-[10px] font-mono-code uppercase tracking-widest text-white font-semibold">MORETTI ARCHIVE</span>
+              <span class="text-xs text-zinc-300">↗</span>
+            </div>
+          </div>
+        </div>
+      </aside>
+
+    </div>
+  </section>
+
+  <!-- =========================================================
+       LIVE PROFILE CUSTOMIZER MODAL (WITH GITHUB EXPORT)
+  ========================================================= -->
+  <div id="customizeModal" class="fixed inset-0 z-50 hidden items-center justify-center p-4 bg-black/80 backdrop-blur-md">
+    <div class="glass-panel rounded-2xl w-full max-w-lg max-h-[90vh] overflow-y-auto p-6 border border-white/15">
+      <div class="flex items-center justify-between pb-3 border-b border-white/10">
+        <div>
+          <h3 class="text-base font-bold text-white">Edit Member &amp; Export for GitHub</h3>
+          <p class="text-[11px] font-mono-code text-zinc-400">Export <span class="text-red-400">roster.json</span> and commit it to make edits public</p>
+        </div>
+        <button onclick="closeCustomizeModal()" class="w-8 h-8 rounded-full bg-white/5 hover:bg-red-600/80 text-zinc-300 hover:text-white flex items-center justify-center">✕</button>
+      </div>
+
+      <form id="customizeForm" onsubmit="saveMemberEdits(event)" class="mt-4 space-y-3.5 text-xs">
+        <div class="grid grid-cols-2 gap-3">
+          <div>
+            <label class="block text-zinc-400 font-mono-code mb-1">Display Name</label>
+            <input id="editName" type="text" required class="w-full px-3 py-2 rounded-xl bg-black/60 border border-white/10 text-white focus:border-red-500 outline-none" />
+          </div>
+          <div>
+            <label class="block text-zinc-400 font-mono-code mb-1">Handle</label>
+            <input id="editHandle" type="text" required class="w-full px-3 py-2 rounded-xl bg-black/60 border border-white/10 text-white focus:border-red-500 outline-none" />
+          </div>
+        </div>
+
+        <div class="grid grid-cols-2 gap-3">
+          <div>
+            <label class="block text-zinc-400 font-mono-code mb-1">Role Badge</label>
+            <input id="editRole" type="text" class="w-full px-3 py-2 rounded-xl bg-black/60 border border-white/10 text-white focus:border-red-500 outline-none" />
+          </div>
+          <div>
+            <label class="block text-zinc-400 font-mono-code mb-1">Status</label>
+            <select id="editStatus" class="w-full px-3 py-2 rounded-xl bg-black/60 border border-white/10 text-white focus:border-red-500 outline-none">
+              <option value="Online">Online</option>
+              <option value="Idle">Idle</option>
+              <option value="Do Not Disturb">Do Not Disturb</option>
+              <option value="Offline">Offline</option>
+            </select>
+          </div>
+        </div>
+
+        <div class="grid grid-cols-2 gap-3">
+          <div>
+            <label class="block text-zinc-400 font-mono-code mb-1">Accent Color</label>
+            <input id="editAccent" type="color" class="w-full h-9 rounded-xl bg-black/60 border border-white/10 cursor-pointer" />
+          </div>
+          <div>
+            <label class="block text-zinc-400 font-mono-code mb-1">Avatar Path / URL</label>
+            <input id="editAvatar" type="text" placeholder="./assets/avatars/name.jpg" class="w-full px-3 py-2 rounded-xl bg-black/60 border border-white/10 text-white focus:border-red-500 outline-none" />
+          </div>
+        </div>
+
+        <div>
+          <label class="block text-zinc-400 font-mono-code mb-1">Banner Path / URL</label>
+          <input id="editBanner" type="text" placeholder="./assets/banners/name.jpg" class="w-full px-3 py-2 rounded-xl bg-black/60 border border-white/10 text-white focus:border-red-500 outline-none" />
+        </div>
+
+        <div>
+          <label class="block text-zinc-400 font-mono-code mb-1">Bio</label>
+          <textarea id="editBio" rows="2" class="w-full px-3 py-2 rounded-xl bg-black/60 border border-white/10 text-white focus:border-red-500 outline-none"></textarea>
+        </div>
+
+        <div class="grid grid-cols-2 gap-3">
+          <div>
+            <label class="block text-zinc-400 font-mono-code mb-1">Now Playing Track</label>
+            <input id="editSongTitle" type="text" class="w-full px-3 py-2 rounded-xl bg-black/60 border border-white/10 text-white focus:border-red-500 outline-none" />
+          </div>
+          <div>
+            <label class="block text-zinc-400 font-mono-code mb-1">Artist</label>
+            <input id="editSongArtist" type="text" class="w-full px-3 py-2 rounded-xl bg-black/60 border border-white/10 text-white focus:border-red-500 outline-none" />
+          </div>
+        </div>
+
+        <div>
+          <label class="block text-zinc-400 font-mono-code mb-1">Audio File Path / MP3 URL (Optional)</label>
+          <input id="editAudioSrc" type="text" placeholder="./assets/audio/track.mp3" class="w-full px-3 py-2 rounded-xl bg-black/60 border border-white/10 text-white focus:border-red-500 outline-none" />
+        </div>
+
+        <div>
+          <label class="block text-zinc-400 font-mono-code mb-1">Currently Playing / Activity</label>
+          <input id="editGame" type="text" class="w-full px-3 py-2 rounded-xl bg-black/60 border border-white/10 text-white focus:border-red-500 outline-none" />
+        </div>
+
+        <div class="flex flex-wrap items-center justify-between gap-2 pt-3 border-t border-white/10">
+          <button type="button" onclick="exportRosterJSON()" class="px-3.5 py-2 rounded-xl bg-white/10 hover:bg-white/15 text-zinc-200 font-mono-code">
+            ⬇ Download roster.json
+          </button>
+          <div class="flex items-center gap-2">
+            <button type="button" onclick="resetSingleMember()" class="px-3 py-2 rounded-xl bg-white/5 hover:bg-white/10 text-zinc-400 font-mono-code">Reset</button>
+            <button type="submit" class="px-4 py-2 rounded-xl bg-red-600 hover:bg-red-500 text-white font-semibold shadow-lg">Apply Preview</button>
+          </div>
+        </div>
+      </form>
+    </div>
+  </div>
+
+  <!-- Toast Notification -->
+  <div id="toast" class="fixed bottom-5 right-5 z-50 hidden px-4 py-2.5 rounded-xl bg-zinc-900 border border-red-500/40 text-xs font-mono-code text-white shadow-2xl"></div>
+
+  <!-- Hidden HTML5 Audio Player for Real MP3s -->
+  <audio id="realAudioPlayer" preload="none"></audio>
+
+  <script>
+    /* =========================================================================
+       1. MOVING PLAYING CARDS BACKGROUND ENGINE (CANVAS)
+    ========================================================================= */
+    (function initPlayingCardsBackground() {
+      const canvas = document.getElementById('cardsCanvas');
+      const ctx = canvas.getContext('2d');
+      let width = canvas.width = window.innerWidth;
+      let height = canvas.height = window.innerHeight;
+
+      window.addEventListener('resize', () => {
+        width = canvas.width = window.innerWidth;
+        height = canvas.height = window.innerHeight;
+      });
+
+      const ranks = ['A', 'K', 'Q', 'J', 'XII', 'X', 'IV'];
+      const suits = [
+        { symbol: '♠', color: '#e4e4e7' },
+        { symbol: '♥', color: '#dc2626' },
+        { symbol: '♦', color: '#ef4444' },
+        { symbol: '♣', color: '#a1a1aa' }
+      ];
+
+      const cardCount = Math.min(22, Math.max(12, Math.floor(width / 85)));
+      const cards = Array.from({ length: cardCount }, (_, i) => {
+        const suit = suits[i % suits.length];
+        const rank = ranks[i % ranks.length];
+        const scale = 0.55 + Math.random() * 0.65;
+        return {
+          x: Math.random() * width,
+          y: Math.random() * height,
+          w: 74 * scale,
+          h: 108 * scale,
+          vx: (Math.random() - 0.5) * 0.38,
+          vy: -0.18 - Math.random() * 0.35,
+          angle: (Math.random() - 0.5) * 0.9,
+          vAngle: (Math.random() - 0.5) * 0.0035,
+          rank,
+          suit,
+          isBack: i % 3 === 0,
+          alpha: 0.16 + Math.random() * 0.22
+        };
+      });
+
+      function drawRoundedRect(x, y, w, h, r) {
+        ctx.beginPath();
+        ctx.moveTo(x + r, y);
+        ctx.arcTo(x + w, y, x + w, y + h, r);
+        ctx.arcTo(x + w, y + h, x, y + h, r);
+        ctx.arcTo(x, y + h, x, y, r);
+        ctx.arcTo(x, y, x + w, y, r);
+        ctx.closePath();
+      }
+
+      function drawCard(c) {
+        ctx.save();
+        ctx.translate(c.x, c.y);
+        ctx.rotate(c.angle);
+        ctx.globalAlpha = c.alpha;
+
+        const hw = -c.w / 2;
+        const hh = -c.h / 2;
+
+        ctx.shadowColor = 'rgba(0, 0, 0, 0.85)';
+        ctx.shadowBlur = 18;
+        ctx.shadowOffsetY = 8;
+
+        drawRoundedRect(hw, hh, c.w, c.h, 8);
+        ctx.fillStyle = c.isBack ? '#16090b' : '#111115';
+        ctx.fill();
+
+        ctx.shadowBlur = 0;
+        ctx.lineWidth = 1.2;
+        ctx.strokeStyle = c.isBack ? 'rgba(220, 38, 38, 0.55)' : 'rgba(255, 255, 255, 0.18)';
+        ctx.stroke();
+
+        if (c.isBack) {
+          const pad = 6;
+          drawRoundedRect(hw + pad, hh + pad, c.w - pad * 2, c.h - pad * 2, 5);
+          ctx.strokeStyle = 'rgba(220, 38, 38, 0.45)';
+          ctx.stroke();
+
+          ctx.fillStyle = 'rgba(220, 38, 38, 0.22)';
+          const step = 8;
+          for (let gx = hw + pad + 3; gx < hw + c.w - pad - 4; gx += step) {
+            for (let gy = hh + pad + 3; gy < hh + c.h - pad - 4; gy += step) {
+              if (((Math.floor(gx) + Math.floor(gy)) % 2) === 0) {
+                ctx.fillRect(gx, gy, 4, 4);
+              }
+            }
+          }
+          ctx.fillStyle = '#dc2626';
+          ctx.font = `bold ${Math.round(c.w * 0.26)}px Cinzel, serif`;
+          ctx.textAlign = 'center';
+          ctx.textBaseline = 'middle';
+          ctx.fillText('M', 0, 0);
+        } else {
+          ctx.fillStyle = c.suit.color;
+          ctx.font = `bold ${Math.round(c.w * 0.19)}px JetBrains Mono, monospace`;
+          ctx.textAlign = 'left';
+          ctx.textBaseline = 'top';
+          ctx.fillText(c.rank, hw + 7, hh + 6);
+          ctx.fillText(c.suit.symbol, hw + 7, hh + 6 + c.w * 0.2);
+
+          ctx.font = `${Math.round(c.w * 0.42)}px serif`;
+          ctx.textAlign = 'center';
+          ctx.textBaseline = 'middle';
+          ctx.fillText(c.suit.symbol, 0, 2);
+        }
+
+        ctx.restore();
+      }
+
+      function animate() {
+        ctx.clearRect(0, 0, width, height);
+        for (const c of cards) {
+          c.x += c.vx;
+          c.y += c.vy;
+          c.angle += c.vAngle;
+
+          if (c.y < -140) {
+            c.y = height + 140;
+            c.x = Math.random() * width;
+          }
+          if (c.x < -140) c.x = width + 140;
+          if (c.x > width + 140) c.x = -140;
+
+          drawCard(c);
+        }
+        requestAnimationFrame(animate);
+      }
+
+      animate();
+    })();
+
+    /* =========================================================================
+       2. PUBLIC ROSTER LOADER (READS ./roster.json FIRST FOR GITHUB HOSTING)
+    ========================================================================= */
+    let fallbackMembers = {
+  "cllein": {
+    "id": "cllein",
+    "name": "Cllein Moretti",
+    "shortName": "Cllein",
+    "handle": "@cllein.moretti",
+    "role": "FOUNDER",
+    "branch": "founder",
+    "lineage": "Founder \u00b7 Head of House Moretti",
+    "status": "Online",
+    "accent": "#dc2626",
+    "avatar": "https://images.unsplash.com/photo-1534528741775-53994a69daeb?auto=format&fit=crop&w=400&q=80",
+    "banner": "https://images.unsplash.com/photo-1511193311914-0346f16efe90?auto=format&fit=crop&w=1200&q=80",
+    "bio": "Founder of the Moretti bloodline. Family first. Everything else is business.",
+    "views": 248910,
+    "song": {
+      "title": "MIDNIGHT SYNDICATE",
+      "artist": "Cllein Moretti",
+      "src": "",
+      "cover": "https://images.unsplash.com/photo-1614613535308-eb5fbd3d2c17?auto=format&fit=crop&w=300&q=80",
+      "freq": 146.83
+    },
+    "socials": [
+      {
+        "name": "Discord",
+        "tag": "cllein#0001"
+      },
+      {
+        "name": "Instagram",
+        "tag": "@cllein.moretti"
+      },
+      {
+        "name": "TikTok",
+        "tag": "@clleinmoretti"
+      },
+      {
+        "name": "Spotify",
+        "tag": "Cllein Vault"
+      }
+    ],
+    "setup": [
+      {
+        "k": "CPU",
+        "v": "Ryzen 9 7950X3D"
+      },
+      {
+        "k": "GPU",
+        "v": "RTX 4090 Founders"
+      },
+      {
+        "k": "Mouse",
+        "v": "Logitech G Pro X Superlight 2"
+      },
+      {
+        "k": "Keyboard",
+        "v": "Wooting 60HE+"
+      }
+    ],
+    "gallery": [
+      "https://images.unsplash.com/photo-1511193311914-0346f16efe90?auto=format&fit=crop&w=600&q=80",
+      "https://images.unsplash.com/photo-1542751371-adc38448a05e?auto=format&fit=crop&w=600&q=80"
+    ],
+    "upload": "Moretti Crest Vol. IV uploaded.",
+    "game": "High Stakes \u00b7 Moretti Table",
+    "recent": [
+      "Reviewed bloodline roster",
+      "Updated family ruleset"
+    ],
+    "clip": "https://images.unsplash.com/photo-1511193311914-0346f16efe90?auto=format&fit=crop&w=600&q=80",
+    "discordId": "1269653758208380999"
+  },
+  "gaken": {
+    "id": "gaken",
+    "discordId": "1207808097863737405",
+    "name": "Gaken Moretti",
+    "shortName": "Gaken",
+    "handle": "@gaken.moretti",
+    "role": "UNDERBOSS",
+    "branch": "cllein-sub",
+    "lineage": "Cllein's Line \u00b7 Second in Command",
+    "status": "Online",
+    "accent": "#dc2626",
+    "avatar": "https://images.unsplash.com/photo-1535713875002-d1d0cf377fde?auto=format&fit=crop&w=400&q=80",
+    "banner": "https://images.unsplash.com/photo-1511193311914-0346f16efe90?auto=format&fit=crop&w=1200&q=80",
+    "bio": "Directly under Cllein. Family first. Everything else is business.",
+    "views": 51200,
+    "song": {
+      "title": "GAKEN NOIR",
+      "artist": "Gaken Moretti",
+      "src": "",
+      "cover": "https://images.unsplash.com/photo-1614613535308-eb5fbd3d2c17?auto=format&fit=crop&w=300&q=80",
+      "freq": 150.0
+    },
+    "socials": [
+      {
+        "name": "Discord",
+        "tag": "gaken.moretti"
+      },
+      {
+        "name": "Instagram",
+        "tag": "@gaken.moretti"
+      }
+    ],
+    "setup": [
+      {
+        "k": "Role",
+        "v": "Cllein's Direct Lieutenant"
+      },
+      {
+        "k": "Affiliation",
+        "v": "Moretti Syndicate"
+      }
+    ],
+    "gallery": [
+      "https://images.unsplash.com/photo-1511193311914-0346f16efe90?auto=format&fit=crop&w=600&q=80"
+    ],
+    "upload": "No recent upload found.",
+    "game": "In Voice \u00b7 Moretti HQ",
+    "recent": [
+      "Overseeing Cllein's bloodline"
+    ],
+    "clip": "https://images.unsplash.com/photo-1511193311914-0346f16efe90?auto=format&fit=crop&w=600&q=80"
+  },
+  "iyennie": {
+    "id": "iyennie",
+    "name": "Iyennie Moretti",
+    "shortName": "Iyennie",
+    "handle": "@only_yennie",
+    "role": "CO-FOUNDER",
+    "branch": "cofounder",
+    "lineage": "Co-Founder \u00b7 House Moretti",
+    "status": "Online",
+    "accent": "#e11d48",
+    "avatar": "https://images.unsplash.com/photo-1524504388940-b1c1722653e1?auto=format&fit=crop&w=400&q=80",
+    "banner": "https://images.unsplash.com/photo-1518709268805-4e9042af9f23?auto=format&fit=crop&w=1200&q=80",
+    "bio": "Co-Founder of Moretti. Real ones stay.",
+    "views": 156084,
+    "song": {
+      "title": "ICED COFFEE O MANGO SHAKE",
+      "artist": "iyennie",
+      "src": "",
+      "cover": "https://images.unsplash.com/photo-1493225457124-a3eb161ffa5f?auto=format&fit=crop&w=300&q=80",
+      "freq": 174.61
+    },
+    "socials": [
+      {
+        "name": "Discord",
+        "tag": "iyennie"
+      },
+      {
+        "name": "Instagram",
+        "tag": "@only_yennie"
+      },
+      {
+        "name": "TikTok",
+        "tag": "@iyennie"
+      },
+      {
+        "name": "Spotify",
+        "tag": "iyennie"
+      }
+    ],
+    "setup": [
+      {
+        "k": "Display",
+        "v": "27\" 240Hz OLED"
+      },
+      {
+        "k": "Audio",
+        "v": "Sony WH-1000XM5"
+      },
+      {
+        "k": "Mouse",
+        "v": "Razer Viper V3 Pro"
+      },
+      {
+        "k": "Mic",
+        "v": "Shure SM7B"
+      }
+    ],
+    "gallery": [
+      "https://images.unsplash.com/photo-1518709268805-4e9042af9f23?auto=format&fit=crop&w=600&q=80",
+      "https://images.unsplash.com/photo-1514525253161-7a46d19cd819?auto=format&fit=crop&w=600&q=80"
+    ],
+    "upload": "No recent upload found.",
+    "game": "Not in a game right now.",
+    "recent": [
+      "iyennie updated profile banner",
+      "Curated Moretti playlist"
+    ],
+    "clip": "https://images.unsplash.com/photo-1518709268805-4e9042af9f23?auto=format&fit=crop&w=600&q=80",
+    "discordId": "714714156728582174"
+  },
+  "winter": {
+    "id": "winter",
+    "name": "Winter Moretti",
+    "shortName": "Winter",
+    "handle": "@winter.moretti",
+    "role": "MORETTI",
+    "branch": "cllein",
+    "lineage": "Cllein's Bloodline",
+    "status": "Online",
+    "accent": "#dc2626",
+    "avatar": "https://images.unsplash.com/photo-1529626455594-4ff0802cfb7e?auto=format&fit=crop&w=400&q=80",
+    "banner": "https://images.unsplash.com/photo-1478760329108-5c3ed9d495a0?auto=format&fit=crop&w=1200&q=80",
+    "bio": "Cold demeanor, loyal heart. Cllein line.",
+    "views": 42190,
+    "song": {
+      "title": "FROSTLINE",
+      "artist": "Winter Moretti",
+      "src": "",
+      "cover": "https://images.unsplash.com/photo-1511671782779-c97d3d27a1d4?auto=format&fit=crop&w=300&q=80",
+      "freq": 196.0
+    },
+    "socials": [
+      {
+        "name": "Discord",
+        "tag": "winter.moretti"
+      },
+      {
+        "name": "Instagram",
+        "tag": "@winter.moretti"
+      }
+    ],
+    "setup": [
+      {
+        "k": "Rig",
+        "v": "Custom Noir ITX Build"
+      },
+      {
+        "k": "Keyboard",
+        "v": "Keychron Q1 Pro"
+      }
+    ],
+    "gallery": [
+      "https://images.unsplash.com/photo-1478760329108-5c3ed9d495a0?auto=format&fit=crop&w=600&q=80"
+    ],
+    "upload": "Winter montage v2",
+    "game": "Valorant \u00b7 Competitive",
+    "recent": [
+      "Queued with Summer & Bren"
+    ],
+    "clip": "https://images.unsplash.com/photo-1478760329108-5c3ed9d495a0?auto=format&fit=crop&w=600&q=80",
+    "discordId": "908975925482385438"
+  },
+  "summer": {
+    "id": "summer",
+    "name": "Summer Moretti",
+    "shortName": "Summer",
+    "handle": "@summer.moretti",
+    "role": "MORETTI",
+    "branch": "cllein",
+    "lineage": "Cllein's Bloodline",
+    "status": "Idle",
+    "accent": "#ef4444",
+    "avatar": "https://images.unsplash.com/photo-1517841905240-472988babdf9?auto=format&fit=crop&w=400&q=80",
+    "banner": "https://images.unsplash.com/photo-1507679799987-c73779587ccf?auto=format&fit=crop&w=1200&q=80",
+    "bio": "Golden hour energy in a midnight house.",
+    "views": 38910,
+    "song": {
+      "title": "CRIMSON SOLSTICE",
+      "artist": "Summer Moretti",
+      "src": "",
+      "cover": "https://images.unsplash.com/photo-1470225620780-dba8ba36b745?auto=format&fit=crop&w=300&q=80",
+      "freq": 220.0
+    },
+    "socials": [
+      {
+        "name": "Discord",
+        "tag": "summer.moretti"
+      },
+      {
+        "name": "TikTok",
+        "tag": "@summermoretti"
+      }
+    ],
+    "setup": [
+      {
+        "k": "Laptop",
+        "v": "MacBook Pro 16\" M3 Max"
+      }
+    ],
+    "gallery": [
+      "https://images.unsplash.com/photo-1507679799987-c73779587ccf?auto=format&fit=crop&w=600&q=80"
+    ],
+    "upload": "No recent upload found.",
+    "game": "Spotify \u00b7 Listening Party",
+    "recent": [
+      "Shared new track in lounge"
+    ],
+    "clip": "https://images.unsplash.com/photo-1507679799987-c73779587ccf?auto=format&fit=crop&w=600&q=80",
+    "discordId": "657444106238427136"
+  },
+  "bren": {
+    "id": "bren",
+    "name": "Bren Moretti",
+    "shortName": "Bren",
+    "handle": "@bren.moretti",
+    "role": "MORETTI",
+    "branch": "cllein",
+    "lineage": "Cllein's Bloodline",
+    "status": "Online",
+    "accent": "#dc2626",
+    "avatar": "https://images.unsplash.com/photo-1506794778202-cad84cf45f1d?auto=format&fit=crop&w=400&q=80",
+    "banner": "https://images.unsplash.com/photo-1533174072545-7a4b6ad7a6c3?auto=format&fit=crop&w=1200&q=80",
+    "bio": "All business when the cards hit the table.",
+    "views": 31450,
+    "song": {
+      "title": "ACE OF SPADES",
+      "artist": "Bren Moretti",
+      "src": "",
+      "cover": "https://images.unsplash.com/photo-1514525253161-7a46d19cd819?auto=format&fit=crop&w=300&q=80",
+      "freq": 164.81
+    },
+    "socials": [
+      {
+        "name": "Discord",
+        "tag": "bren.moretti"
+      },
+      {
+        "name": "Instagram",
+        "tag": "@bren.moretti"
+      }
+    ],
+    "setup": [
+      {
+        "k": "GPU",
+        "v": "RTX 4080 Super"
+      },
+      {
+        "k": "Monitor",
+        "v": "Alienware 360Hz"
+      }
+    ],
+    "gallery": [
+      "https://images.unsplash.com/photo-1533174072545-7a4b6ad7a6c3?auto=format&fit=crop&w=600&q=80"
+    ],
+    "upload": "Clutch Highlights #04",
+    "game": "Counter-Strike 2",
+    "recent": [
+      "Won 3 straight matches"
+    ],
+    "clip": "https://images.unsplash.com/photo-1533174072545-7a4b6ad7a6c3?auto=format&fit=crop&w=600&q=80",
+    "discordId": "455188461289472015"
+  },
+  "rich": {
+    "id": "rich",
+    "name": "Rich Moretti",
+    "shortName": "Rich",
+    "handle": "@rich.moretti",
+    "role": "MORETTI",
+    "branch": "cllein",
+    "lineage": "Cllein's Bloodline",
+    "status": "Online",
+    "accent": "#b91c1c",
+    "avatar": "https://images.unsplash.com/photo-1500648767791-00dcc994a43e?auto=format&fit=crop&w=400&q=80",
+    "banner": "https://images.unsplash.com/photo-1492144534655-ae79c964c9d7?auto=format&fit=crop&w=1200&q=80",
+    "bio": "Family first. Everything else is business.",
+    "views": 29870,
+    "song": {
+      "title": "VELVET SUITE",
+      "artist": "Rich Moretti",
+      "src": "",
+      "cover": "https://images.unsplash.com/photo-1493225457124-a3eb161ffa5f?auto=format&fit=crop&w=300&q=80",
+      "freq": 130.81
+    },
+    "socials": [
+      {
+        "name": "Discord",
+        "tag": "rich.moretti"
+      },
+      {
+        "name": "Instagram",
+        "tag": "@rich.moretti"
+      }
+    ],
+    "setup": [
+      {
+        "k": "Console",
+        "v": "PS5 Pro + DualSense Edge"
+      }
+    ],
+    "gallery": [
+      "https://images.unsplash.com/photo-1492144534655-ae79c964c9d7?auto=format&fit=crop&w=600&q=80"
+    ],
+    "upload": "Night Drive Clip",
+    "game": "GTA Online \u00b7 Moretti Org",
+    "recent": [
+      "Online in voice channel"
+    ],
+    "clip": "https://images.unsplash.com/photo-1492144534655-ae79c964c9d7?auto=format&fit=crop&w=600&q=80",
+    "discordId": "1322585024519999492"
+  },
+  "tram": {
+    "id": "tram",
+    "name": "Tram Moretti",
+    "shortName": "Tram",
+    "handle": "@tram.moretti",
+    "role": "MORETTI",
+    "branch": "cllein",
+    "lineage": "Cllein's Bloodline",
+    "status": "Do Not Disturb",
+    "accent": "#dc2626",
+    "avatar": "https://images.unsplash.com/photo-1539571696357-5a69c17a67c6?auto=format&fit=crop&w=400&q=80",
+    "banner": "https://images.unsplash.com/photo-1519608487953-e999c86e7455?auto=format&fit=crop&w=1200&q=80",
+    "bio": "Quiet moves, loud results.",
+    "views": 26340,
+    "song": {
+      "title": "NOIR EXPRESS",
+      "artist": "Tram Moretti",
+      "src": "",
+      "cover": "https://images.unsplash.com/photo-1614613535308-eb5fbd3d2c17?auto=format&fit=crop&w=300&q=80",
+      "freq": 155.56
+    },
+    "socials": [
+      {
+        "name": "Discord",
+        "tag": "tram.moretti"
+      }
+    ],
+    "setup": [
+      {
+        "k": "Keyboard",
+        "v": "Custom 65% Crimson Aluminum"
+      }
+    ],
+    "gallery": [
+      "https://images.unsplash.com/photo-1519608487953-e999c86e7455?auto=format&fit=crop&w=600&q=80"
+    ],
+    "upload": "No recent upload found.",
+    "game": "Not in a game right now.",
+    "recent": [
+      "Updated status to DND"
+    ],
+    "clip": "https://images.unsplash.com/photo-1519608487953-e999c86e7455?auto=format&fit=crop&w=600&q=80",
+    "discordId": "748526466152792154"
+  },
+  "rai": {
+    "id": "rai",
+    "name": "Rai Moretti",
+    "shortName": "Rai",
+    "handle": "@rai.moretti",
+    "role": "MORETTI",
+    "branch": "cllein",
+    "lineage": "Cllein's Bloodline",
+    "status": "Online",
+    "accent": "#ef4444",
+    "avatar": "https://images.unsplash.com/photo-1531746020798-e6953c6e8e04?auto=format&fit=crop&w=400&q=80",
+    "banner": "https://images.unsplash.com/photo-1504639725590-34d0984388bd?auto=format&fit=crop&w=1200&q=80",
+    "bio": "Precision & loyalty. Cllein bloodline.",
+    "views": 27810,
+    "song": {
+      "title": "SHADOW DECK",
+      "artist": "Rai Moretti",
+      "src": "",
+      "cover": "https://images.unsplash.com/photo-1511671782779-c97d3d27a1d4?auto=format&fit=crop&w=300&q=80",
+      "freq": 185.0
+    },
+    "socials": [
+      {
+        "name": "Discord",
+        "tag": "rai.moretti"
+      },
+      {
+        "name": "TikTok",
+        "tag": "@raimoretti"
+      }
+    ],
+    "setup": [
+      {
+        "k": "Mouse",
+        "v": "Finalmouse UltralightX"
+      }
+    ],
+    "gallery": [
+      "https://images.unsplash.com/photo-1504639725590-34d0984388bd?auto=format&fit=crop&w=600&q=80"
+    ],
+    "upload": "Late night stream VOD",
+    "game": "Apex Legends",
+    "recent": [
+      "In party with Pasipik"
+    ],
+    "clip": "https://images.unsplash.com/photo-1504639725590-34d0984388bd?auto=format&fit=crop&w=600&q=80",
+    "discordId": "1375824116392788029"
+  },
+  "pasipik": {
+    "id": "pasipik",
+    "name": "Pasipik Moretti",
+    "shortName": "Pasipik",
+    "handle": "@pasipik.moretti",
+    "role": "MORETTI",
+    "branch": "cllein",
+    "lineage": "Cllein's Bloodline \u00b7 Anchor",
+    "status": "Online",
+    "accent": "#dc2626",
+    "avatar": "https://images.unsplash.com/photo-1507003211169-0a1dd7228f2d?auto=format&fit=crop&w=400&q=80",
+    "banner": "https://images.unsplash.com/photo-1518837695005-2083093ee35b?auto=format&fit=crop&w=1200&q=80",
+    "bio": "Deep waters, steady foundation. Cllein line.",
+    "views": 34120,
+    "song": {
+      "title": "PACIFIC NOIR",
+      "artist": "Pasipik Moretti",
+      "src": "",
+      "cover": "https://images.unsplash.com/photo-1470225620780-dba8ba36b745?auto=format&fit=crop&w=300&q=80",
+      "freq": 138.59
+    },
+    "socials": [
+      {
+        "name": "Discord",
+        "tag": "pasipik.moretti"
+      },
+      {
+        "name": "Instagram",
+        "tag": "@pasipik.moretti"
+      }
+    ],
+    "setup": [
+      {
+        "k": "Audio",
+        "v": "Sennheiser HD 800S"
+      },
+      {
+        "k": "Mic",
+        "v": "Elgato Wave DX"
+      }
+    ],
+    "gallery": [
+      "https://images.unsplash.com/photo-1518837695005-2083093ee35b?auto=format&fit=crop&w=600&q=80"
+    ],
+    "upload": "Pacific Sessions #01",
+    "game": "In Voice \u00b7 Moretti HQ",
+    "recent": [
+      "Joined Moretti HQ"
+    ],
+    "clip": "https://images.unsplash.com/photo-1518837695005-2083093ee35b?auto=format&fit=crop&w=600&q=80",
+    "discordId": "898353688672874507"
+  },
+  "yoshi": {
+    "id": "yoshi",
+    "name": "Yoshi Moretti",
+    "shortName": "Yoshi",
+    "handle": "@yoshi.moretti",
+    "role": "MORETTI",
+    "branch": "iyennie",
+    "lineage": "Iyennie's Bloodline",
+    "status": "Online",
+    "accent": "#e11d48",
+    "avatar": "https://images.unsplash.com/photo-1521119989659-a83eee488004?auto=format&fit=crop&w=400&q=80",
+    "banner": "https://images.unsplash.com/photo-1514525253161-7a46d19cd819?auto=format&fit=crop&w=1200&q=80",
+    "bio": "Iyennie bloodline. Loyalty over everything.",
+    "views": 36500,
+    "song": {
+      "title": "TOKYO CRIMSON",
+      "artist": "Yoshi Moretti",
+      "src": "",
+      "cover": "https://images.unsplash.com/photo-1614613535308-eb5fbd3d2c17?auto=format&fit=crop&w=300&q=80",
+      "freq": 207.65
+    },
+    "socials": [
+      {
+        "name": "Discord",
+        "tag": "yoshi.moretti"
+      },
+      {
+        "name": "Instagram",
+        "tag": "@yoshi.moretti"
+      }
+    ],
+    "setup": [
+      {
+        "k": "GPU",
+        "v": "RTX 4070 Ti Super"
+      },
+      {
+        "k": "Mouse",
+        "v": "Pulsar X2V2"
+      }
+    ],
+    "gallery": [
+      "https://images.unsplash.com/photo-1514525253161-7a46d19cd819?auto=format&fit=crop&w=600&q=80"
+    ],
+    "upload": "No recent upload found.",
+    "game": "Valorant \u00b7 Premier",
+    "recent": [
+      "Active in Iyennie squad"
+    ],
+    "clip": "https://images.unsplash.com/photo-1514525253161-7a46d19cd819?auto=format&fit=crop&w=600&q=80",
+    "discordId": "459327407766372352"
+  },
+  "andi": {
+    "id": "andi",
+    "name": "Andi Moretti",
+    "shortName": "Andi",
+    "handle": "@andi.moretti",
+    "role": "MORETTI",
+    "branch": "iyennie",
+    "lineage": "Iyennie's Bloodline",
+    "status": "Idle",
+    "accent": "#f43f5e",
+    "avatar": "https://images.unsplash.com/photo-1544005313-94ddf0286df2?auto=format&fit=crop&w=400&q=80",
+    "banner": "https://images.unsplash.com/photo-1518709268805-4e9042af9f23?auto=format&fit=crop&w=1200&q=80",
+    "bio": "Keep the circle tight and the standards high.",
+    "views": 33210,
+    "song": {
+      "title": "ROSE & DAGGER",
+      "artist": "Andi Moretti",
+      "src": "",
+      "cover": "https://images.unsplash.com/photo-1493225457124-a3eb161ffa5f?auto=format&fit=crop&w=300&q=80",
+      "freq": 233.08
+    },
+    "socials": [
+      {
+        "name": "Discord",
+        "tag": "andi.moretti"
+      },
+      {
+        "name": "TikTok",
+        "tag": "@andimoretti"
+      }
+    ],
+    "setup": [
+      {
+        "k": "Display",
+        "v": "LG UltraGear 27\" 240Hz"
+      }
+    ],
+    "gallery": [
+      "https://images.unsplash.com/photo-1518709268805-4e9042af9f23?auto=format&fit=crop&w=600&q=80"
+    ],
+    "upload": "Lookbook Snippet",
+    "game": "Not in a game right now.",
+    "recent": [
+      "Updated profile bio"
+    ],
+    "clip": "https://images.unsplash.com/photo-1518709268805-4e9042af9f23?auto=format&fit=crop&w=600&q=80",
+    "discordId": "721214759059324958"
+  },
+  "denver": {
+    "id": "denver",
+    "name": "Denver Moretti",
+    "shortName": "Denver",
+    "handle": "@denver.moretti",
+    "role": "MORETTI",
+    "branch": "iyennie",
+    "lineage": "Iyennie's Bloodline",
+    "status": "Online",
+    "accent": "#e11d48",
+    "avatar": "https://images.unsplash.com/photo-1519085360753-af0119f7cbe7?auto=format&fit=crop&w=400&q=80",
+    "banner": "https://images.unsplash.com/photo-1485846234645-a62644f84728?auto=format&fit=crop&w=1200&q=80",
+    "bio": "Always ten steps ahead. Iyennie line.",
+    "views": 31890,
+    "song": {
+      "title": "MILE HIGH NOIR",
+      "artist": "Denver Moretti",
+      "src": "",
+      "cover": "https://images.unsplash.com/photo-1511671782779-c97d3d27a1d4?auto=format&fit=crop&w=300&q=80",
+      "freq": 164.81
+    },
+    "socials": [
+      {
+        "name": "Discord",
+        "tag": "denver.moretti"
+      },
+      {
+        "name": "Instagram",
+        "tag": "@denver.moretti"
+      }
+    ],
+    "setup": [
+      {
+        "k": "CPU",
+        "v": "Intel i9-14900K"
+      },
+      {
+        "k": "GPU",
+        "v": "RTX 4080"
+      }
+    ],
+    "gallery": [
+      "https://images.unsplash.com/photo-1485846234645-a62644f84728?auto=format&fit=crop&w=600&q=80"
+    ],
+    "upload": "No recent upload found.",
+    "game": "FiveM \u00b7 Moretti City",
+    "recent": [
+      "Online with Aje"
+    ],
+    "clip": "https://images.unsplash.com/photo-1485846234645-a62644f84728?auto=format&fit=crop&w=600&q=80",
+    "discordId": "1351488243325210634"
+  },
+  "aje": {
+    "id": "aje",
+    "name": "Aje Moretti",
+    "shortName": "Aje",
+    "handle": "@aje.moretti",
+    "role": "MORETTI",
+    "branch": "iyennie",
+    "lineage": "Iyennie's Bloodline \u00b7 Anchor",
+    "status": "Online",
+    "accent": "#e11d48",
+    "avatar": "https://images.unsplash.com/photo-1534528741775-53994a69daeb?auto=format&fit=crop&w=400&q=80",
+    "banner": "https://images.unsplash.com/photo-1511193311914-0346f16efe90?auto=format&fit=crop&w=1200&q=80",
+    "bio": "Heart of the Iyennie line. Family first.",
+    "views": 35440,
+    "song": {
+      "title": "CROWN OF HEARTS",
+      "artist": "Aje Moretti",
+      "src": "",
+      "cover": "https://images.unsplash.com/photo-1470225620780-dba8ba36b745?auto=format&fit=crop&w=300&q=80",
+      "freq": 196.0
+    },
+    "socials": [
+      {
+        "name": "Discord",
+        "tag": "aje.moretti"
+      },
+      {
+        "name": "Instagram",
+        "tag": "@aje.moretti"
+      },
+      {
+        "name": "TikTok",
+        "tag": "@ajemoretti"
+      }
+    ],
+    "setup": [
+      {
+        "k": "Setup",
+        "v": "Dual-PC Streaming Rig"
+      },
+      {
+        "k": "Mic",
+        "v": "Electro-Voice RE20"
+      }
+    ],
+    "gallery": [
+      "https://images.unsplash.com/photo-1511193311914-0346f16efe90?auto=format&fit=crop&w=600&q=80"
+    ],
+    "upload": "Moretti Family Highlight",
+    "game": "In Voice \u00b7 Moretti Lounge",
+    "recent": [
+      "Hanging out in family room"
+    ],
+    "clip": "https://images.unsplash.com/photo-1511193311914-0346f16efe90?auto=format&fit=crop&w=600&q=80",
+    "discordId": "866230422827171840"
+  }
+};
+    let members = structuredClone(fallbackMembers);
+    let selectedMemberId = null;
+    let activeDashTab = 'profile';
+
+    async function initApp() {
+      renderFamilyTree();
+      try {
+        const res = await fetch('./roster.json?v=' + Date.now());
+        if (res.ok) {
+          const remoteRoster = await res.json();
+          if (remoteRoster && typeof remoteRoster === 'object' && Object.keys(remoteRoster).length > 0) {
+            fallbackMembers = remoteRoster;
+            members = structuredClone(fallbackMembers);
+          }
+        }
+      } catch (err) {
+        console.warn('Using embedded roster:', err);
+      }
+
+      // Apply any local unsaved preview overrides if present
+      try {
+        const draft = localStorage.getItem('moretti_preview_draft');
+        if (draft) {
+          const parsed = JSON.parse(draft);
+          for (const key of Object.keys(parsed)) {
+            if (members[key]) members[key] = { ...members[key], ...parsed[key] };
+          }
+        }
+      } catch (e) {}
+
+      renderFamilyTree();
+
+      // Support direct deep links like ?member=cllein or #iyennie
+      const params = new URLSearchParams(window.location.search);
+      const deepId = (params.get('member') || window.location.hash.replace('#', '')).toLowerCase();
+      if (deepId && members[deepId]) {
+        openPreviewModal(deepId);
+      }
+    }
+
+    function persistDraft() {
+      try {
+        localStorage.setItem('moretti_preview_draft', JSON.stringify(members));
+      } catch (e) {}
+    }
+
+    function statusColorClass(status) {
+      if (status === 'Online') return 'bg-emerald-400';
+      if (status === 'Idle') return 'bg-amber-400';
+      if (status === 'Do Not Disturb') return 'bg-rose-500';
+      return 'bg-zinc-500';
+    }
+
+    /* =========================================================================
+       3. RENDER HOMEPAGE SQUARE FAMILY TREE
+    ========================================================================= */
+    function createSquareTileHTML(m, isLeader = false) {
+      if (!m) return '';
+      const accent = m.accent || '#dc2626';
+      return `
+        <button
+          onclick="openPreviewModal('${m.id}')"
+          style="--tile-accent: ${accent}33; --tile-border: ${accent}aa; --tile-glow: ${accent}40;"
+          class="square-tile w-full group focus:outline-none"
+        >
+          <span class="px-2 py-0.5 rounded-full text-[8px] sm:text-[9px] font-mono-code uppercase tracking-wider mb-1.5 ${
+            isLeader
+              ? 'bg-red-600/25 text-red-300 border border-red-500/40'
+              : 'bg-white/5 text-zinc-400 border border-white/10'
+          }">
+            ${isLeader ? '♛ ' + m.role : m.role}
+          </span>
+
+          <div class="relative mb-1.5">
+            <div class="avatar-ring ${isLeader ? 'w-14 h-14 sm:w-16 sm:h-16' : 'w-11 h-11 sm:w-12 sm:h-12'}" style="--ring-color: ${accent}; --ring-glow: ${accent}66;">
+              <img src="${m.avatar}" alt="${m.name}" class="w-full h-full rounded-full object-cover bg-zinc-900" />
+            </div>
+            <span class="absolute bottom-0 right-0 w-2.5 h-2.5 rounded-full ring-2 ring-[#0c0c0f] ${statusColorClass(m.status)}"></span>
+          </div>
+
+          <p class="text-[11px] sm:text-xs font-bold text-white truncate w-full px-1 group-hover:text-red-300 transition">
+            ${m.shortName || m.name}
+          </p>
+          <p class="text-[9px] font-mono-code text-zinc-500 truncate w-full px-1">
+            ${m.handle}
+          </p>
+        </button>
+      `;
+    }
+
+    function renderFamilyTree() {
+      document.getElementById('founderNode').innerHTML = createSquareTileHTML(members.cllein, true);
+      document.getElementById('gakenNode').innerHTML = createSquareTileHTML(members.gaken, true);
+      document.getElementById('coFounderNode').innerHTML = createSquareTileHTML(members.iyennie, true);
+
+      const clleinSix = ['winter', 'summer', 'bren', 'rich', 'tram', 'rai'];
+      document.getElementById('clleinKidsGrid').innerHTML = clleinSix
+        .map(id => createSquareTileHTML(members[id], false))
+        .join('');
+
+      document.getElementById('pasipikNode').innerHTML = createSquareTileHTML(members.pasipik, false);
+
+      const iyennieThree = ['yoshi', 'andi', 'denver'];
+      document.getElementById('iyennieKidsGrid').innerHTML = iyennieThree
+        .map(id => createSquareTileHTML(members[id], false))
+        .join('');
+
+      document.getElementById('ajeNode').innerHTML = createSquareTileHTML(members.aje, false);
+    }
+
+    /* =========================================================================
+       4. PROFILE PREVIEW MODAL (GATED ENTRY)
+    ========================================================================= */
+    function openPreviewModal(memberId) {
+      selectedMemberId = memberId;
+      const m = members[memberId];
+      if (!m) return;
+
+      history.replaceState(null, '', '#' + memberId);
+      const accent = m.accent || '#dc2626';
+      document.getElementById('previewBanner').style.backgroundImage = `url('${m.banner}')`;
+      document.getElementById('previewRolePill').textContent = `♛ ${m.role}`;
+      document.getElementById('previewAvatar').src = m.avatar;
+      document.getElementById('previewAvatarRing').style.setProperty('--ring-color', accent);
+      document.getElementById('previewAvatarRing').style.setProperty('--ring-glow', `${accent}88`);
+      document.getElementById('previewName').textContent = m.name;
+      document.getElementById('previewHandle').textContent = m.handle;
+      document.getElementById('previewLineage').textContent = m.lineage;
+
+      const modal = document.getElementById('previewModal');
+      const card = document.getElementById('previewCard');
+      modal.classList.remove('hidden');
+      modal.classList.add('flex');
+
+      requestAnimationFrame(() => {
+        card.classList.remove('scale-95', 'opacity-0');
+        card.classList.add('scale-100', 'opacity-100');
+      });
+    }
+
+    function closePreviewModal(e) {
+      if (e) e.stopPropagation();
+      history.replaceState(null, '', window.location.pathname);
+      const modal = document.getElementById('previewModal');
+      const card = document.getElementById('previewCard');
+      card.classList.remove('scale-100', 'opacity-100');
+      card.classList.add('scale-95', 'opacity-0');
+      setTimeout(() => {
+        modal.classList.add('hidden');
+        modal.classList.remove('flex');
+      }, 200);
+    }
+
+    document.getElementById('previewBackdrop').addEventListener('click', () => closePreviewModal());
+
+    document.addEventListener('keydown', (e) => {
+      const modalOpen = !document.getElementById('previewModal').classList.contains('hidden');
+      if (modalOpen && e.key === 'Enter') {
+        e.preventDefault();
+        enterMemberDashboard();
+      } else if (modalOpen && e.key === 'Escape') {
+        closePreviewModal();
+      }
+    });
+
+    /* =========================================================================
+       5. FULL 3-COLUMN MEMBER DASHBOARD
+    ========================================================================= */
+    function enterMemberDashboard(memberIdOverride) {
+      if (memberIdOverride) selectedMemberId = memberIdOverride;
+      const m = members[selectedMemberId];
+      if (!m) return;
+
+      history.replaceState(null, '', '#' + selectedMemberId);
+      m.views = (m.views || 0) + 1;
+
+      const modal = document.getElementById('previewModal');
+      modal.classList.add('hidden');
+      modal.classList.remove('flex');
+      document.getElementById('homeView').classList.add('hidden');
+      document.getElementById('dashboardView').classList.remove('hidden');
+      window.scrollTo({ top: 0, behavior: 'smooth' });
+
+      renderDashboard(m);
+      startMemberAudio(m);
+    }
+
+    function returnToFamilyTree() {
+      stopMemberAudio();
+      history.replaceState(null, '', window.location.pathname);
+      document.getElementById('dashboardView').classList.add('hidden');
+      document.getElementById('homeView').classList.remove('hidden');
+      renderFamilyTree();
+    }
+
+    function renderDashboard(m) {
+      const accent = m.accent || '#dc2626';
+      document.documentElement.style.setProperty('--accent', accent);
+
+      document.getElementById('sideAvatar').src = m.avatar;
+      document.getElementById('sideAvatarRing').style.setProperty('--ring-color', accent);
+      document.getElementById('sideName').textContent = m.name;
+      document.getElementById('sideHandle').textContent = m.handle;
+      document.getElementById('sideStatusDot').className = `w-2 h-2 rounded-full ${statusColorClass(m.status)}`;
+      document.getElementById('sideStatusText').textContent = m.status;
+
+      document.getElementById('quickMemberSwitcher').innerHTML = Object.values(members)
+        .map(mem => `
+          <button
+            onclick="enterMemberDashboard('${mem.id}')"
+            title="${mem.name}"
+            class="w-7 h-7 rounded-full overflow-hidden border transition ${
+              mem.id === m.id ? 'border-red-500 scale-110 ring-2 ring-red-500/40' : 'border-white/15 opacity-70 hover:opacity-100'
+            }"
+          >
+            <img src="${mem.avatar}" alt="${mem.shortName}" class="w-full h-full object-cover" />
+          </button>
+        `)
+        .join('');
+
+      document.getElementById('heroBanner').style.backgroundImage = `url('${m.banner}')`;
+      document.getElementById('heroLineageBadge').textContent = m.lineage.toUpperCase();
+      document.getElementById('heroAvatar').src = m.avatar;
+      document.getElementById('heroAvatarRing').style.setProperty('--ring-color', accent);
+      document.getElementById('heroRoleBadge').textContent = `♛ ${m.role}`;
+      document.getElementById('heroName').textContent = m.name;
+      document.getElementById('heroHandle').textContent = m.handle;
+      document.getElementById('heroBio').textContent = m.bio;
+
+      document.getElementById('statViews').textContent = (m.views || 0).toLocaleString();
+      document.getElementById('statStatus').textContent = m.status;
+      document.getElementById('statActivities').textContent = (m.recent || []).length;
+
+      document.getElementById('heroSocialRow').innerHTML = (m.socials || [])
+        .map(s => `
+          <button onclick="copyText('${s.tag}')" class="inline-flex items-center gap-1.5 px-3 py-1.5 rounded-xl bg-white/5 hover:bg-white/10 border border-white/10 text-xs font-mono-code text-zinc-200 transition">
+            <span class="text-red-400">◈</span>
+            <span>${s.name}:</span>
+            <span class="text-zinc-400">${s.tag}</span>
+          </button>
+        `)
+        .join('');
+
+      document.getElementById('audioCover').src = m.song?.cover || m.avatar;
+      document.getElementById('audioTitle').textContent = m.song?.title || 'MORETTI THEME';
+      document.getElementById('audioArtist').textContent = m.song?.artist || m.name;
+
+      document.getElementById('widgetUpload').textContent = m.upload || 'No recent upload found.';
+      document.getElementById('widgetGame').textContent = m.game || 'Not in a game right now.';
+      document.getElementById('widgetGameSub').textContent = `${m.status} · ${m.lineage}`;
+      document.getElementById('widgetRecentList').innerHTML = (m.recent && m.recent.length)
+        ? m.recent.map(item => `<div class="p-2.5 rounded-xl bg-black/40 border border-white/5 text-xs text-zinc-300 font-mono-code">${item}</div>`).join('')
+        : `<div class="p-2.5 rounded-xl bg-black/40 border border-white/5 text-xs text-zinc-500 font-mono-code">${m.shortName} has no recent activity.</div>`;
+      document.getElementById('widgetClipImg').src = m.clip || m.banner;
+      document.getElementById('widgetClipLabel').textContent = `${(m.shortName || m.name).toUpperCase()} · MORETTI`;
+
+      switchDashTab(activeDashTab);
+    }
+
+    function switchDashTab(tab) {
+      activeDashTab = tab;
+      const m = members[selectedMemberId];
+      if (!m) return;
+
+      document.querySelectorAll('.dash-nav-btn').forEach(btn => {
+        const isActive = btn.dataset.tab === tab;
+        btn.className = isActive
+          ? 'dash-nav-btn w-full flex items-center gap-3 px-3 py-2.5 rounded-xl text-xs font-medium bg-white/10 text-white border border-white/10 transition'
+          : 'dash-nav-btn w-full flex items-center gap-3 px-3 py-2.5 rounded-xl text-xs font-medium text-zinc-400 hover:text-white hover:bg-white/5 transition';
+      });
+
+      const box = document.getElementById('dashTabContent');
+
+      if (tab === 'profile' || tab === 'setup') {
+        const rows = (m.setup && m.setup.length)
+          ? m.setup
+          : [{ k: 'Affiliation', v: 'Moretti Syndicate' }, { k: 'Lineage', v: m.lineage }];
+        box.innerHTML = `
+          <div class="flex items-center justify-between mb-3">
+            <h3 class="text-xs font-bold uppercase tracking-wider text-white">⚙ Setup / Peripherals</h3>
+            <span class="text-[10px] font-mono-code text-zinc-500">${m.lineage}</span>
+          </div>
+          <div class="grid grid-cols-1 sm:grid-cols-2 gap-2.5">
+            ${rows.map(r => `
+              <div class="p-3 rounded-xl bg-black/45 border border-white/5">
+                <p class="text-[10px] font-mono-code uppercase text-zinc-500">${r.k}</p>
+                <p class="text-xs font-semibold text-zinc-200 mt-0.5">${r.v}</p>
+              </div>
+            `).join('')}
+          </div>
+        `;
+      } else if (tab === 'activity') {
+        box.innerHTML = `
+          <h3 class="text-xs font-bold uppercase tracking-wider text-white mb-3">∿ Activity Feed</h3>
+          <div class="space-y-2.5">
+            <div class="p-3 rounded-xl bg-black/45 border border-white/5 flex items-center justify-between">
+              <span class="text-xs text-zinc-200">${m.game || 'Active in Moretti Lounge'}</span>
+              <span class="text-[10px] font-mono-code text-emerald-400">${m.status}</span>
+            </div>
+            ${(m.recent || []).map(act => `
+              <div class="p-3 rounded-xl bg-black/45 border border-white/5 text-xs text-zinc-400 font-mono-code">• ${act}</div>
+            `).join('')}
+          </div>
+        `;
+      } else if (tab === 'socials') {
+        box.innerHTML = `
+          <h3 class="text-xs font-bold uppercase tracking-wider text-white mb-3">◈ Connected Socials (Click to Copy)</h3>
+          <div class="grid grid-cols-1 sm:grid-cols-2 gap-2.5">
+            ${(m.socials || []).map(s => `
+              <button onclick="copyText('${s.tag}')" class="p-3 rounded-xl bg-black/45 hover:bg-red-950/30 border border-white/10 text-left transition">
+                <p class="text-[10px] font-mono-code uppercase text-red-400">${s.name}</p>
+                <p class="text-xs font-semibold text-white mt-0.5">${s.tag}</p>
+              </button>
+            `).join('')}
+          </div>
+        `;
+      } else if (tab === 'gallery') {
+        const imgs = (m.gallery && m.gallery.length) ? m.gallery : [m.banner];
+        box.innerHTML = `
+          <h3 class="text-xs font-bold uppercase tracking-wider text-white mb-3">▣ Member Gallery</h3>
+          <div class="grid grid-cols-1 sm:grid-cols-2 gap-3">
+            ${imgs.map(src => `
+              <div class="rounded-xl overflow-hidden border border-white/10 h-40 bg-black">
+                <img src="${src}" alt="Gallery" class="w-full h-full object-cover hover:scale-105 transition duration-500" />
+              </div>
+            `).join('')}
+          </div>
+        `;
+      }
+    }
+
+    /* =========================================================================
+       6. AUDIO PLAYER (SUPPORTS REAL .MP3 FILES + AMBIENT SYNTH FALLBACK)
+    ========================================================================= */
+    let audioCtx = null;
+    let osc1 = null;
+    let osc2 = null;
+    let gainNode = null;
+    let isPlaying = false;
+    let progressTimer = null;
+    let elapsedSec = 0;
+    const totalSec = 224;
+    const realAudio = document.getElementById('realAudioPlayer');
+
+    function startMemberAudio(m) {
+      stopMemberAudio();
+      const src = m?.song?.src;
+      if (src) {
+        realAudio.src = src;
+        realAudio.loop = true;
+        realAudio.volume = 0.45;
+        realAudio.play().then(() => {
+          isPlaying = true;
+          document.getElementById('audioPlayBtn').textContent = '❚❚';
+        }).catch(() => startAmbientSynth(m?.song?.freq || 174.61));
+      } else {
+        startAmbientSynth(m?.song?.freq || 174.61);
+      }
+
+      clearInterval(progressTimer);
+      progressTimer = setInterval(() => {
+        if (!isPlaying) return;
+        if (!realAudio.paused && realAudio.duration) {
+          const pct = Math.round((realAudio.currentTime / realAudio.duration) * 100);
+          document.getElementById('audioProgress').value = pct;
+          document.getElementById('audioTime').textContent = `${formatTime(realAudio.currentTime)} / ${formatTime(realAudio.duration)}`;
+        } else {
+          elapsedSec = (elapsedSec + 1) % totalSec;
+          const pct = Math.round((elapsedSec / totalSec) * 100);
+          document.getElementById('audioProgress').value = pct;
+          document.getElementById('audioTime').textContent = `${formatTime(elapsedSec)} / 3:44`;
+        }
+      }, 1000);
+    }
+
+    function formatTime(sec) {
+      const s = Math.floor(sec || 0);
+      return `${Math.floor(s / 60)}:${String(s % 60).padStart(2, '0')}`;
+    }
+
+    function startAmbientSynth(baseFreq = 174.61) {
+      try {
+        audioCtx = new (window.AudioContext || window.webkitAudioContext)();
+        osc1 = audioCtx.createOscillator();
+        osc2 = audioCtx.createOscillator();
+        gainNode = audioCtx.createGain();
+
+        osc1.type = 'sine';
+        osc2.type = 'triangle';
+        osc1.frequency.setValueAtTime(baseFreq, audioCtx.currentTime);
+        osc2.frequency.setValueAtTime(baseFreq * 1.5, audioCtx.currentTime);
+
+        gainNode.gain.setValueAtTime(0.018, audioCtx.currentTime);
+        osc1.connect(gainNode);
+        osc2.connect(gainNode);
+        gainNode.connect(audioCtx.destination);
+
+        osc1.start();
+        osc2.start();
+        isPlaying = true;
+        document.getElementById('audioPlayBtn').textContent = '❚❚';
+      } catch (e) {
+        isPlaying = false;
+        document.getElementById('audioPlayBtn').textContent = '▶';
+      }
+    }
+
+    function stopMemberAudio() {
+      clearInterval(progressTimer);
+      realAudio.pause();
+      realAudio.removeAttribute('src');
+      if (osc1) { try { osc1.stop(); } catch (e) {} osc1 = null; }
+      if (osc2) { try { osc2.stop(); } catch (e) {} osc2 = null; }
+      if (audioCtx) { try { audioCtx.close(); } catch (e) {} audioCtx = null; }
+      isPlaying = false;
+      const btn = document.getElementById('audioPlayBtn');
+      if (btn) btn.textContent = '▶';
+    }
+
+    function toggleAudioPlay() {
+      const m = members[selectedMemberId];
+      if (isPlaying) {
+        stopMemberAudio();
+      } else {
+        startMemberAudio(m);
+      }
+    }
+
+    function scrubAudio(val) {
+      if (!realAudio.paused && realAudio.duration) {
+        realAudio.currentTime = (Number(val) / 100) * realAudio.duration;
+      } else {
+        elapsedSec = Math.round((Number(val) / 100) * totalSec);
+      }
+    }
+
+    /* =========================================================================
+       7. CUSTOMIZE MODAL & GITHUB EXPORT UTILITIES
+    ========================================================================= */
+    function openCustomizeModal() {
+      const m = members[selectedMemberId];
+      if (!m) return;
+      document.getElementById('editName').value = m.name;
+      document.getElementById('editHandle').value = m.handle;
+      document.getElementById('editRole').value = m.role;
+      document.getElementById('editStatus').value = m.status;
+      document.getElementById('editAccent').value = m.accent || '#dc2626';
+      document.getElementById('editAvatar').value = m.avatar;
+      document.getElementById('editBanner').value = m.banner;
+      document.getElementById('editBio').value = m.bio;
+      document.getElementById('editSongTitle').value = m.song?.title || '';
+      document.getElementById('editSongArtist').value = m.song?.artist || '';
+      document.getElementById('editAudioSrc').value = m.song?.src || '';
+      document.getElementById('editGame').value = m.game || '';
+
+      const modal = document.getElementById('customizeModal');
+      modal.classList.remove('hidden');
+      modal.classList.add('flex');
+    }
+
+    function closeCustomizeModal() {
+      const modal = document.getElementById('customizeModal');
+      modal.classList.add('hidden');
+      modal.classList.remove('flex');
+    }
+
+    function saveMemberEdits(e) {
+      e.preventDefault();
+      const m = members[selectedMemberId];
+      if (!m) return;
+
+      m.name = document.getElementById('editName').value.trim();
+      m.shortName = m.name.split(' ')[0];
+      m.handle = document.getElementById('editHandle').value.trim();
+      m.role = document.getElementById('editRole').value.trim() || 'MORETTI';
+      m.status = document.getElementById('editStatus').value;
+      m.accent = document.getElementById('editAccent').value;
+      m.avatar = document.getElementById('editAvatar').value.trim() || m.avatar;
+      m.banner = document.getElementById('editBanner').value.trim() || m.banner;
+      m.bio = document.getElementById('editBio').value.trim();
+      m.song = {
+        ...m.song,
+        title: document.getElementById('editSongTitle').value.trim() || 'MORETTI THEME',
+        artist: document.getElementById('editSongArtist').value.trim() || m.name,
+        src: document.getElementById('editAudioSrc').value.trim()
+      };
+      m.game = document.getElementById('editGame').value.trim();
+
+      persistDraft();
+      renderDashboard(m);
+      renderFamilyTree();
+      closeCustomizeModal();
+      showToast('Applied! Download roster.json to commit to GitHub');
+    }
+
+    function resetSingleMember() {
+      if (!selectedMemberId || !fallbackMembers[selectedMemberId]) return;
+      members[selectedMemberId] = structuredClone(fallbackMembers[selectedMemberId]);
+      persistDraft();
+      renderDashboard(members[selectedMemberId]);
+      renderFamilyTree();
+      closeCustomizeModal();
+      showToast('Reset member to roster.json version');
+    }
+
+    function exportRosterJSON() {
+      const blob = new Blob([JSON.stringify(members, null, 2)], { type: 'application/json' });
+      const url = URL.createObjectURL(blob);
+      const a = document.createElement('a');
+      a.href = url;
+      a.download = 'roster.json';
+      a.click();
+      URL.revokeObjectURL(url);
+      showToast('Downloaded roster.json — replace it in your GitHub repo!');
+    }
+
+    function copyText(text) {
+      navigator.clipboard?.writeText(text);
+      showToast(`Copied: ${text}`);
+    }
+
+    function showToast(msg) {
+      const t = document.getElementById('toast');
+      t.textContent = msg;
+      t.classList.remove('hidden');
+      clearTimeout(window._toastTimer);
+      window._toastTimer = setTimeout(() => t.classList.add('hidden'), 2800);
+    }
+
+
+    document.addEventListener('error', (e) => {
+      if (e.target && e.target.tagName === 'IMG' && !e.target.dataset.fallbackApplied) {
+        e.target.dataset.fallbackApplied = '1';
+        e.target.src = 'data:image/svg+xml;utf8,' + encodeURIComponent('<svg xmlns="http://www.w3.org/2000/svg" width="200" height="200" viewBox="0 0 200 200"><rect width="200" height="200" fill="#141418"/><text x="50%" y="54%" dominant-baseline="middle" text-anchor="middle" fill="#dc2626" font-family="serif" font-size="72">M</text></svg>');
+      }
+    }, true);
+
+    initApp();
+  </script>
+</body>
+</html>
