@@ -286,8 +286,8 @@
     <footer class="mt-12 text-center text-xs text-zinc-500 font-mono-code flex flex-col sm:flex-row items-center justify-center gap-3">
       <span>MORETTI FAMILY ARCHIVE · ALL RIGHTS RESERVED</span>
       <span class="hidden sm:inline">•</span>
-      <button onclick="exportRosterJSON()" class="text-zinc-400 hover:text-red-400 underline underline-offset-4 transition">
-        Export roster.json for GitHub
+      <button id="footerAdminBtn" onclick="handleAdminAccessClick()" class="text-zinc-500 hover:text-red-400 underline underline-offset-4 transition">
+        🔒 Admin
       </button>
     </footer>
   </main>
@@ -346,7 +346,11 @@
 
       <div class="flex items-center gap-2">
         <span class="hidden sm:inline text-[11px] font-mono-code text-zinc-500 italic">“Family first. Everything else is business.”</span>
-        <button onclick="openCustomizeModal()" class="inline-flex items-center gap-1.5 px-3.5 py-2 rounded-xl bg-red-600/20 hover:bg-red-600/35 border border-red-500/40 text-red-200 text-xs font-mono-code transition">
+        <button id="adminLockTopBtn" onclick="handleAdminAccessClick()" class="inline-flex items-center gap-1.5 px-3 py-2 rounded-xl bg-white/5 hover:bg-white/10 border border-white/10 text-zinc-400 hover:text-white text-xs font-mono-code transition">
+          <span>🔒</span>
+          <span>Admin</span>
+        </button>
+        <button id="openEditExportBtn" onclick="openCustomizeModal()" class="hidden inline-flex items-center gap-1.5 px-3.5 py-2 rounded-xl bg-red-600/20 hover:bg-red-600/35 border border-red-500/40 text-red-200 text-xs font-mono-code transition">
           <span>✎</span>
           <span>Edit &amp; Export</span>
         </button>
@@ -475,6 +479,30 @@
           <div id="spotifyEmbedWrap" class="hidden rounded-xl overflow-hidden border border-white/10 bg-black/50"></div>
         </div>
 
+        <!-- MEMBER PICTURE / GIF SLOTS STRIP -->
+        <div class="glass-panel rounded-2xl p-4 sm:p-5 space-y-3">
+          <div class="flex flex-wrap items-center justify-between gap-2">
+            <div>
+              <h3 class="text-xs font-bold uppercase tracking-wider text-white">▣ Picture &amp; GIF Showcase</h3>
+              <p id="gallerySubtitleText" class="text-[10px] font-mono-code text-zinc-500">Member highlights &amp; visuals</p>
+            </div>
+            <div id="adminGalleryControls" class="hidden items-center gap-2">
+              <button type="button" id="dashEditableBadge" onclick="toggleEditableMode()" class="px-2.5 py-1 rounded-lg text-[10px] font-mono-code border border-emerald-500/40 bg-emerald-500/15 text-emerald-300 hover:bg-emerald-500/25 transition">
+                Editable: ON
+              </button>
+              <label class="px-2.5 py-1 rounded-lg bg-red-600/25 hover:bg-red-600/40 border border-red-500/40 text-red-200 text-[10px] font-mono-code cursor-pointer transition">
+                ↑ Upload Pic/GIF
+                <input id="quickGalleryUploadInput" type="file" accept="image/*,.gif" multiple class="hidden" onchange="handleGalleryFileUpload(event)" />
+              </label>
+              <button type="button" onclick="addGallerySlot(true)" class="px-2.5 py-1 rounded-lg bg-white/10 hover:bg-white/15 text-zinc-200 text-[10px] font-mono-code transition">
+                + Add Slot
+              </button>
+            </div>
+          </div>
+          <div id="memberGallerySlotsGrid" class="grid grid-cols-2 sm:grid-cols-3 gap-3"></div>
+          <input id="singleSlotUploadInput" type="file" accept="image/*,.gif" class="hidden" onchange="handleSingleSlotUpload(event)" />
+        </div>
+
         <!-- DYNAMIC TAB CONTENT CARD -->
         <div id="dashTabContent" class="glass-panel rounded-2xl p-5"></div>
       </div>
@@ -531,12 +559,17 @@
   ========================================================= -->
   <div id="customizeModal" class="fixed inset-0 z-50 hidden items-center justify-center p-4 bg-black/80 backdrop-blur-md">
     <div class="glass-panel rounded-2xl w-full max-w-lg max-h-[90vh] overflow-y-auto p-6 border border-white/15">
-      <div class="flex items-center justify-between pb-3 border-b border-white/10">
+      <div class="flex items-center justify-between gap-3 pb-3 border-b border-white/10">
         <div>
           <h3 class="text-base font-bold text-white">Edit Member &amp; Export for GitHub</h3>
           <p class="text-[11px] font-mono-code text-zinc-400">Export <span class="text-red-400">roster.json</span> and commit it to make edits public</p>
         </div>
-        <button onclick="closeCustomizeModal()" class="w-8 h-8 rounded-full bg-white/5 hover:bg-red-600/80 text-zinc-300 hover:text-white flex items-center justify-center">✕</button>
+        <div class="flex items-center gap-2">
+          <button type="button" id="editableModeBtn" onclick="toggleEditableMode()" class="px-3 py-1.5 rounded-xl text-[11px] font-mono-code border border-emerald-500/40 bg-emerald-500/15 text-emerald-300 hover:bg-emerald-500/25 transition">
+            ✎ Editable Mode: ON
+          </button>
+          <button onclick="closeCustomizeModal()" class="w-8 h-8 rounded-full bg-white/5 hover:bg-red-600/80 text-zinc-300 hover:text-white flex items-center justify-center">✕</button>
+        </div>
       </div>
 
       <form id="customizeForm" onsubmit="saveMemberEdits(event)" class="mt-4 space-y-3.5 text-xs">
@@ -604,6 +637,25 @@
           <input id="editAudioSrc" type="text" placeholder="./assets/audio/track.mp3" class="w-full px-3 py-2 rounded-xl bg-black/60 border border-white/10 text-white focus:border-red-500 outline-none" />
         </div>
 
+        <div class="p-3.5 rounded-2xl bg-black/45 border border-white/10 space-y-3">
+          <div class="flex items-center justify-between gap-2">
+            <div>
+              <label class="block text-zinc-200 font-mono-code font-semibold">Member Picture / GIF Slots</label>
+              <p class="text-[10px] font-mono-code text-zinc-500">Upload image/GIF files or paste URLs into each slot</p>
+            </div>
+            <div class="flex items-center gap-1.5">
+              <label class="px-2.5 py-1.5 rounded-lg bg-red-600/25 hover:bg-red-600/40 border border-red-500/40 text-red-200 font-mono-code cursor-pointer transition">
+                ＋ Upload Pic/GIF
+                <input id="galleryFileInput" type="file" accept="image/*,.gif" multiple class="hidden" onchange="handleGalleryFileUpload(event)" />
+              </label>
+              <button type="button" onclick="addGallerySlot()" class="px-2.5 py-1.5 rounded-lg bg-white/10 hover:bg-white/15 text-zinc-200 font-mono-code transition">
+                + Slot
+              </button>
+            </div>
+          </div>
+          <div id="editGallerySlotsList" class="grid grid-cols-1 sm:grid-cols-2 gap-2.5"></div>
+        </div>
+
         <div>
           <label class="block text-zinc-400 font-mono-code mb-1">Currently Playing / Activity</label>
           <input id="editGame" type="text" class="w-full px-3 py-2 rounded-xl bg-black/60 border border-white/10 text-white focus:border-red-500 outline-none" />
@@ -618,6 +670,28 @@
             <button type="submit" class="px-4 py-2 rounded-xl bg-red-600 hover:bg-red-500 text-white font-semibold shadow-lg">Apply Preview</button>
           </div>
         </div>
+      </form>
+    </div>
+  </div>
+
+  <!-- =========================================================
+       ADMIN ACCESS PASSCODE MODAL
+  ========================================================= -->
+  <div id="adminAuthModal" class="fixed inset-0 z-50 hidden items-center justify-center p-4 bg-black/85 backdrop-blur-md">
+    <div class="glass-panel rounded-2xl w-full max-w-xs p-6 border border-white/15 text-center space-y-4">
+      <div class="flex items-center justify-between">
+        <span class="text-[10px] font-mono-code uppercase tracking-widest text-red-400">Admin Verification</span>
+        <button type="button" onclick="closeAdminAuthModal()" class="w-7 h-7 rounded-full bg-white/5 hover:bg-red-600/80 text-zinc-300 hover:text-white flex items-center justify-center text-xs">✕</button>
+      </div>
+      <div>
+        <h3 class="text-base font-bold text-white">Enter Admin Passcode</h3>
+        <p class="text-[11px] font-mono-code text-zinc-400 mt-1">Only the site admin can unlock Editable Mode</p>
+      </div>
+      <form onsubmit="submitAdminPasscode(event)" class="space-y-3">
+        <input id="adminPassInput" type="password" required placeholder="••••••••••" class="w-full px-3.5 py-2.5 rounded-xl bg-black/70 border border-white/15 text-center text-sm font-mono-code text-white focus:border-red-500 outline-none" />
+        <button type="submit" class="w-full py-2.5 rounded-xl bg-red-600 hover:bg-red-500 text-white font-semibold text-xs font-mono-code uppercase tracking-wider shadow-lg transition">
+          Unlock Editable Mode
+        </button>
       </form>
     </div>
   </div>
@@ -782,9 +856,9 @@
     "bio": "777",
     "views": 248910,
     "song": {
-      "title": "Spotify Track \u00b7 Cllein",
+      "title": "Skusta Clee - Testing (Official Video) (Prod. by Flip-D)",
       "artist": "Cllein Moretti",
-      "src": "",
+      "src": "./assets/audio/cllein.mp3",
       "spotifyUrl": "https://open.spotify.com/track/26gZZUIEAcJX5rpcQfit5P?si=6078ac1edbac44a6",
       "spotifyTrackId": "26gZZUIEAcJX5rpcQfit5P",
       "cover": "https://images.unsplash.com/photo-1534528741775-53994a69daeb?auto=format&fit=crop&w=400&q=80",
@@ -914,9 +988,9 @@
     "bio": "Isaiah 60:22",
     "views": 156084,
     "song": {
-      "title": "Spotify Track \u00b7 iyennie",
-      "artist": "iyennie",
-      "src": "",
+      "title": "Alice",
+      "artist": "GDEE",
+      "src": "./assets/audio/iyennie.mp3",
       "spotifyUrl": "https://open.spotify.com/track/4VnWT9DFcirLS1w90neMmM?si=78c6e0a5106c402e",
       "spotifyTrackId": "4VnWT9DFcirLS1w90neMmM",
       "cover": "https://images.unsplash.com/photo-1524504388940-b1c1722653e1?auto=format&fit=crop&w=400&q=80",
@@ -993,7 +1067,7 @@
     "song": {
       "title": "Enter Sandman",
       "artist": "Metallica",
-      "src": "",
+      "src": "./assets/audio/winter.mp3",
       "spotifyUrl": "https://open.spotify.com/track/3DwQ7AH3xGD9h65ezslm6q?si=d8e78867a4604bf7",
       "spotifyTrackId": "3DwQ7AH3xGD9h65ezslm6q",
       "cover": "https://images.unsplash.com/photo-1529626455594-4ff0802cfb7e?auto=format&fit=crop&w=400&q=80",
@@ -1001,29 +1075,21 @@
     },
     "socials": [
       {
-        "name": "Discord",
-        "tag": "winter.moretti"
-      },
-      {
         "name": "Instagram",
-        "tag": "@winter.moretti"
+        "tag": "https://www.instagram.com/ce1estaya/"
       }
     ],
     "setup": [
       {
-        "k": "Rig",
-        "v": "Custom Noir ITX Build"
-      },
-      {
-        "k": "Keyboard",
-        "v": "Keychron Q1 Pro"
+        "k": "Games / Hobbies",
+        "v": "RPG Games, Working, graphic design, fashion"
       }
     ],
     "gallery": [
       "https://images.unsplash.com/photo-1478760329108-5c3ed9d495a0?auto=format&fit=crop&w=600&q=80"
     ],
     "upload": "Winter montage v2",
-    "game": "Valorant \u00b7 Competitive",
+    "game": "RPG Games \u00b7 Working \u00b7 Graphic Design \u00b7 Fashion",
     "recent": [
       "Queued with Summer & Bren"
     ],
@@ -1101,9 +1167,9 @@
     "bio": "Walang cart, pero nagtutulak",
     "views": 31450,
     "song": {
-      "title": "Fashion Killa",
-      "artist": "A$AP Rocky",
-      "src": "",
+      "title": "Black Beatles",
+      "artist": "Rae Sremmurd ft. Gucci Mane",
+      "src": "./assets/audio/bren.mp3",
       "spotifyUrl": "https://open.spotify.com/track/0O3TAouZE4vL9dM5SyxgvH?si=bp8k3qdUTmqdIM9GpR42cQ&utm_source=copy-link",
       "spotifyTrackId": "0O3TAouZE4vL9dM5SyxgvH",
       "cover": "https://images.unsplash.com/photo-1506794778202-cad84cf45f1d?auto=format&fit=crop&w=400&q=80",
@@ -1211,9 +1277,9 @@
     "bio": "",
     "views": 26340,
     "song": {
-      "title": "No track set",
-      "artist": "Tram",
-      "src": "",
+      "title": "Merry Christmas Please Don't Call Merry Christmas I miss you About You",
+      "artist": "Tram Moretti",
+      "src": "./assets/audio/tram.mp3",
       "spotifyUrl": "",
       "spotifyTrackId": "",
       "cover": "https://images.unsplash.com/photo-1539571696357-5a69c17a67c6?auto=format&fit=crop&w=400&q=80",
@@ -1357,7 +1423,7 @@
   },
   "yoshi": {
     "id": "yoshi",
-    "name": "Yoshi Moretti",
+    "name": "Yoshi",
     "shortName": "Yoshi",
     "handle": "@yoshi.moretti",
     "role": "MORETTI",
@@ -1367,7 +1433,7 @@
     "accent": "#e11d48",
     "avatar": "https://images.unsplash.com/photo-1521119989659-a83eee488004?auto=format&fit=crop&w=400&q=80",
     "banner": "https://images.unsplash.com/photo-1514525253161-7a46d19cd819?auto=format&fit=crop&w=1200&q=80",
-    "bio": "",
+    "bio": "Wag ako mabibigo kalang",
     "views": 36500,
     "song": {
       "title": "No track set",
@@ -1378,31 +1444,18 @@
       "cover": "https://images.unsplash.com/photo-1521119989659-a83eee488004?auto=format&fit=crop&w=400&q=80",
       "freq": 207.65
     },
-    "socials": [
-      {
-        "name": "Discord",
-        "tag": "yoshi.moretti"
-      },
-      {
-        "name": "Instagram",
-        "tag": "@yoshi.moretti"
-      }
-    ],
+    "socials": [],
     "setup": [
       {
-        "k": "GPU",
-        "v": "RTX 4070 Ti Super"
-      },
-      {
-        "k": "Mouse",
-        "v": "Pulsar X2V2"
+        "k": "Games / Hobbies",
+        "v": "Valorant, Fivem"
       }
     ],
     "gallery": [
       "https://images.unsplash.com/photo-1514525253161-7a46d19cd819?auto=format&fit=crop&w=600&q=80"
     ],
     "upload": "No recent upload found.",
-    "game": "Valorant \u00b7 Premier",
+    "game": "Valorant, Fivem",
     "recent": [
       "Active in Iyennie squad"
     ],
@@ -1614,6 +1667,18 @@
             const stMap = { online: 'Online', idle: 'Idle', dnd: 'Do Not Disturb', offline: 'Offline' };
             m.status = stMap[d.discord_status] || m.status;
           }
+          const hasDefaultMusic = Boolean(
+            (m.song && (m.song.src || m.song.defaultSpotifyTrackId || m.song.spotifyTrackId))
+          );
+          if (!hasDefaultMusic && d.listening_to_spotify && d.spotify) {
+            m.song = {
+              ...(m.song || {}),
+              title: d.spotify.song || m.song?.title || 'No track set',
+              artist: d.spotify.artist || m.song?.artist || m.shortName || m.name,
+              cover: d.spotify.album_art_url || m.song?.cover || m.avatar
+            };
+          }
+
           const gameAct = (d.activities || []).find(a => a.type === 0 || a.type === 1);
           if (gameAct) {
             m.game = `${gameAct.name}${gameAct.details ? ' · ' + gameAct.details : ''}`;
@@ -1659,6 +1724,8 @@
       if (selectedMemberId && !document.getElementById('dashboardView').classList.contains('hidden')) {
         renderDashboard(members[selectedMemberId], false);
       }
+
+      syncEditableModeUI();
 
       // Support direct deep links like ?member=cllein or #iyennie
       const params = new URLSearchParams(window.location.search);
@@ -1812,8 +1879,7 @@
       window.scrollTo({ top: 0, behavior: 'smooth' });
 
       renderDashboard(m, true);
-      const hasSpotify = Boolean(getSpotifyTrackId(m));
-      if (!hasSpotify && m.song?.src) {
+      if (m.song?.src) {
         startMemberAudio(m);
       } else {
         stopMemberAudio();
@@ -1904,6 +1970,8 @@
       document.getElementById('widgetClipImg').src = m.clip || m.banner;
       document.getElementById('widgetClipLabel').textContent = `${(m.shortName || m.name).toUpperCase()} · MORETTI`;
 
+      renderMemberGallerySlots(m);
+      syncEditableModeUI();
       switchDashTab(activeDashTab);
     }
 
@@ -2062,6 +2130,10 @@
        7. CUSTOMIZE MODAL & GITHUB EXPORT UTILITIES
     ========================================================================= */
     function openCustomizeModal() {
+      if (!isAdminAuthenticated) {
+        handleAdminAccessClick();
+        return;
+      }
       const m = members[selectedMemberId];
       if (!m) return;
       document.getElementById('editName').value = m.name;
@@ -2076,6 +2148,9 @@
       document.getElementById('editSongArtist').value = m.song?.artist || '';
       document.getElementById('editAudioSrc').value = m.song?.src || '';
       document.getElementById('editGame').value = m.game || '';
+      draftGallerySlots = [...ensureGallerySlots(m)];
+      renderEditGallerySlotsList();
+      syncEditableModeUI();
 
       const modal = document.getElementById('customizeModal');
       modal.classList.remove('hidden');
@@ -2090,6 +2165,10 @@
 
     function saveMemberEdits(e) {
       e.preventDefault();
+      if (!isAdminAuthenticated || !isEditableMode) {
+        showToast('Admin access required');
+        return;
+      }
       const m = members[selectedMemberId];
       if (!m) return;
 
@@ -2109,6 +2188,7 @@
         src: document.getElementById('editAudioSrc').value.trim()
       };
       m.game = document.getElementById('editGame').value.trim();
+      m.gallery = draftGallerySlots.map(s => (s || '').trim());
 
       persistDraft();
       renderDashboard(m);
@@ -2128,6 +2208,10 @@
     }
 
     function exportRosterJSON() {
+      if (!isAdminAuthenticated) {
+        handleAdminAccessClick();
+        return;
+      }
       const blob = new Blob([JSON.stringify(members, null, 2)], { type: 'application/json' });
       const url = URL.createObjectURL(blob);
       const a = document.createElement('a');
@@ -2141,6 +2225,313 @@
     function copyText(text) {
       navigator.clipboard?.writeText(text);
       showToast(`Copied: ${text}`);
+    }
+
+    const ADMIN_PASSCODE_HASH = '5d2e592576be8f469d4d93633dec53825b3839da7f92cf6c22aa359298c5f574';
+    let isAdminAuthenticated = sessionStorage.getItem('moretti_admin_unlocked') === '1';
+    let isEditableMode = isAdminAuthenticated;
+    let draftGallerySlots = [];
+    let pendingUploadSlotIndex = null;
+
+    async function sha256Hex(str) {
+      const buf = await crypto.subtle.digest('SHA-256', new TextEncoder().encode(str));
+      return Array.from(new Uint8Array(buf)).map(b => b.toString(16).padStart(2, '0')).join('');
+    }
+
+    function handleAdminAccessClick() {
+      if (isAdminAuthenticated) {
+        // Lock admin session
+        isAdminAuthenticated = false;
+        isEditableMode = false;
+        sessionStorage.removeItem('moretti_admin_unlocked');
+        closeCustomizeModal();
+        syncEditableModeUI();
+        if (selectedMemberId && members[selectedMemberId]) {
+          renderMemberGallerySlots(members[selectedMemberId]);
+        }
+        showToast('Admin mode locked');
+        return;
+      }
+      const modal = document.getElementById('adminAuthModal');
+      const inp = document.getElementById('adminPassInput');
+      if (inp) inp.value = '';
+      modal.classList.remove('hidden');
+      modal.classList.add('flex');
+      setTimeout(() => inp?.focus(), 50);
+    }
+
+    function closeAdminAuthModal() {
+      const modal = document.getElementById('adminAuthModal');
+      modal.classList.add('hidden');
+      modal.classList.remove('flex');
+    }
+
+    async function submitAdminPasscode(e) {
+      e.preventDefault();
+      const raw = document.getElementById('adminPassInput')?.value || '';
+      const hashed = await sha256Hex(raw);
+      if (hashed === ADMIN_PASSCODE_HASH) {
+        isAdminAuthenticated = true;
+        isEditableMode = true;
+        sessionStorage.setItem('moretti_admin_unlocked', '1');
+        closeAdminAuthModal();
+        syncEditableModeUI();
+        if (selectedMemberId && members[selectedMemberId]) {
+          renderMemberGallerySlots(members[selectedMemberId]);
+        }
+        showToast('Admin unlocked — Editable Mode ON');
+      } else {
+        showToast('Incorrect admin passcode');
+      }
+    }
+
+    function syncEditableModeUI() {
+      const topAdminBtn = document.getElementById('adminLockTopBtn');
+      const footerAdminBtn = document.getElementById('footerAdminBtn');
+      const editExportBtn = document.getElementById('openEditExportBtn');
+      const galleryControls = document.getElementById('adminGalleryControls');
+      const gallerySub = document.getElementById('gallerySubtitleText');
+
+      if (topAdminBtn) {
+        topAdminBtn.innerHTML = isAdminAuthenticated ? '<span>🔓</span><span>Lock Admin</span>' : '<span>🔒</span><span>Admin</span>';
+      }
+      if (footerAdminBtn) {
+        footerAdminBtn.textContent = isAdminAuthenticated ? '🔓 Admin Unlocked (Click to Lock)' : '🔒 Admin';
+      }
+      if (editExportBtn) {
+        editExportBtn.classList.toggle('hidden', !isAdminAuthenticated);
+      }
+      if (galleryControls) {
+        galleryControls.classList.toggle('hidden', !isAdminAuthenticated);
+        galleryControls.classList.toggle('flex', isAdminAuthenticated);
+      }
+      if (gallerySub) {
+        gallerySub.textContent = isAdminAuthenticated
+          ? 'Admin mode: click any slot to upload or edit pictures & GIFs'
+          : 'Member highlights & visuals';
+      }
+
+      const modalBtn = document.getElementById('editableModeBtn');
+      const dashBtn = document.getElementById('dashEditableBadge');
+      const label = isEditableMode ? '✎ Editable Mode: ON' : '✎ Editable Mode: OFF';
+      const shortLabel = isEditableMode ? 'Editable: ON' : 'Editable: OFF';
+      const cls = isEditableMode
+        ? 'px-3 py-1.5 rounded-xl text-[11px] font-mono-code border border-emerald-500/40 bg-emerald-500/15 text-emerald-300 hover:bg-emerald-500/25 transition'
+        : 'px-3 py-1.5 rounded-xl text-[11px] font-mono-code border border-white/15 bg-white/5 text-zinc-400 hover:text-white transition';
+      const dashCls = isEditableMode
+        ? 'px-2.5 py-1 rounded-lg text-[10px] font-mono-code border border-emerald-500/40 bg-emerald-500/15 text-emerald-300 hover:bg-emerald-500/25 transition'
+        : 'px-2.5 py-1 rounded-lg text-[10px] font-mono-code border border-white/15 bg-white/5 text-zinc-400 hover:text-white transition';
+      if (modalBtn) { modalBtn.textContent = label; modalBtn.className = cls; }
+      if (dashBtn) { dashBtn.textContent = shortLabel; dashBtn.className = dashCls; }
+
+      const formInputs = document.querySelectorAll('#customizeForm input, #customizeForm select, #customizeForm textarea');
+      formInputs.forEach(el => {
+        if (el.id !== 'editableModeBtn') el.disabled = !isEditableMode;
+      });
+    }
+
+    function toggleEditableMode() {
+      if (!isAdminAuthenticated) {
+        handleAdminAccessClick();
+        return;
+      }
+      isEditableMode = !isEditableMode;
+      syncEditableModeUI();
+      if (selectedMemberId && members[selectedMemberId]) {
+        renderMemberGallerySlots(members[selectedMemberId]);
+      }
+      showToast(isEditableMode ? 'Editable Mode enabled' : 'Editable Mode locked');
+    }
+
+    function ensureGallerySlots(m) {
+      if (!Array.isArray(m.gallery) || m.gallery.length === 0) {
+        m.gallery = [m.banner || '', '', ''];
+      }
+      return m.gallery;
+    }
+
+    function renderMemberGallerySlots(m) {
+      const grid = document.getElementById('memberGallerySlotsGrid');
+      if (!grid || !m) return;
+      const rawSlots = ensureGallerySlots(m);
+      const displayEntries = isAdminAuthenticated
+        ? rawSlots.map((src, idx) => ({ src, idx }))
+        : rawSlots.map((src, idx) => ({ src, idx })).filter(item => item.src && item.src.trim());
+      if (!isAdminAuthenticated && displayEntries.length === 0) {
+        grid.innerHTML = `<div class="col-span-full text-center py-6 text-xs font-mono-code text-zinc-500">No pictures or GIFs uploaded yet.</div>`;
+        return;
+      }
+      grid.innerHTML = displayEntries.map(({ src, idx }) => {
+        const hasMedia = Boolean(src && src.trim());
+        const isGif = hasMedia && (src.toLowerCase().includes('.gif') || src.startsWith('data:image/gif'));
+        return `
+          <div class="group relative rounded-xl overflow-hidden border border-white/10 bg-black/50 aspect-video flex items-center justify-center">
+            ${
+              hasMedia
+                ? `<img src="${src}" alt="Slot ${idx + 1}" class="w-full h-full object-cover" />`
+                : `<div class="text-center p-2"><p class="text-[10px] font-mono-code uppercase text-zinc-500">Slot ${idx + 1}</p><p class="text-[10px] text-zinc-600 mt-0.5">Empty Pic / GIF</p></div>`
+            }
+            ${isGif ? `<span class="absolute top-2 left-2 px-1.5 py-0.5 rounded bg-black/75 border border-white/15 text-[9px] font-mono-code text-rose-300">GIF</span>` : ''}
+            ${
+              isEditableMode
+                ? `<div class="absolute inset-0 bg-black/65 opacity-0 group-hover:opacity-100 transition flex flex-col items-center justify-center gap-1.5 p-2">
+                    <button type="button" onclick="triggerSlotUpload(${idx})" class="px-2.5 py-1 rounded-lg bg-white text-black font-semibold text-[10px] font-mono-code">
+                      Upload Pic/GIF
+                    </button>
+                    <button type="button" onclick="editSlotUrl(${idx})" class="px-2.5 py-1 rounded-lg bg-white/15 text-white text-[10px] font-mono-code border border-white/15">
+                      Set URL
+                    </button>
+                  </div>`
+                : ''
+            }
+          </div>
+        `;
+      }).join('');
+    }
+
+    function triggerSlotUpload(idx) {
+      if (!isEditableMode) {
+        showToast('Turn on Editable Mode first');
+        return;
+      }
+      pendingUploadSlotIndex = idx;
+      const inp = document.getElementById('singleSlotUploadInput');
+      if (inp) {
+        inp.value = '';
+        inp.click();
+      }
+    }
+
+    function handleSingleSlotUpload(e) {
+      const file = e.target?.files?.[0];
+      if (!file || pendingUploadSlotIndex === null) return;
+      const reader = new FileReader();
+      reader.onload = () => {
+        const dataUrl = String(reader.result || '');
+        const m = members[selectedMemberId];
+        if (m) {
+          const slots = ensureGallerySlots(m);
+          slots[pendingUploadSlotIndex] = dataUrl;
+          draftGallerySlots = [...slots];
+          persistDraft();
+          renderMemberGallerySlots(m);
+          renderEditGallerySlotsList();
+          if (activeDashTab === 'gallery') switchDashTab('gallery');
+          showToast(`Updated Slot ${pendingUploadSlotIndex + 1}`);
+        }
+        pendingUploadSlotIndex = null;
+      };
+      reader.readAsDataURL(file);
+    }
+
+    function editSlotUrl(idx) {
+      if (!isEditableMode) {
+        showToast('Turn on Editable Mode first');
+        return;
+      }
+      const m = members[selectedMemberId];
+      if (!m) return;
+      const slots = ensureGallerySlots(m);
+      const current = slots[idx] || '';
+      const nextUrl = window.prompt(`Enter image or GIF URL for Slot ${idx + 1}:`, current);
+      if (nextUrl === null) return;
+      slots[idx] = nextUrl.trim();
+      draftGallerySlots = [...slots];
+      persistDraft();
+      renderMemberGallerySlots(m);
+      renderEditGallerySlotsList();
+      if (activeDashTab === 'gallery') switchDashTab('gallery');
+      showToast(`Saved Slot ${idx + 1}`);
+    }
+
+    function renderEditGallerySlotsList() {
+      const wrap = document.getElementById('editGallerySlotsList');
+      if (!wrap) return;
+      wrap.innerHTML = draftGallerySlots.map((src, idx) => `
+        <div class="p-2.5 rounded-xl bg-black/50 border border-white/10 space-y-2">
+          <div class="flex items-center justify-between gap-2">
+            <span class="text-[10px] font-mono-code text-zinc-400">Slot #${idx + 1}</span>
+            <div class="flex items-center gap-1.5">
+              <button type="button" onclick="triggerSlotUpload(${idx})" class="px-2 py-0.5 rounded bg-white/10 hover:bg-white/20 text-[10px] font-mono-code text-zinc-200">
+                File
+              </button>
+              <button type="button" onclick="removeDraftSlot(${idx})" class="px-2 py-0.5 rounded bg-red-600/20 hover:bg-red-600/40 text-[10px] font-mono-code text-red-300">
+                ✕
+              </button>
+            </div>
+          </div>
+          <input
+            type="text"
+            value="${src || ''}"
+            placeholder="Image/GIF URL or uploaded file"
+            onchange="updateDraftSlot(${idx}, this.value)"
+            class="w-full px-2.5 py-1.5 rounded-lg bg-black/70 border border-white/10 text-[11px] text-white focus:border-red-500 outline-none"
+          />
+        </div>
+      `).join('');
+    }
+
+    function updateDraftSlot(idx, val) {
+      draftGallerySlots[idx] = val.trim();
+    }
+
+    function addGallerySlot(applyImmediately = false) {
+      if (!isEditableMode) {
+        showToast('Turn on Editable Mode first');
+        return;
+      }
+      if (applyImmediately && selectedMemberId && members[selectedMemberId]) {
+        const m = members[selectedMemberId];
+        const slots = ensureGallerySlots(m);
+        slots.push('');
+        draftGallerySlots = [...slots];
+        persistDraft();
+        renderMemberGallerySlots(m);
+        renderEditGallerySlotsList();
+        showToast('Added new picture/GIF slot');
+        return;
+      }
+      draftGallerySlots.push('');
+      renderEditGallerySlotsList();
+    }
+
+    function removeDraftSlot(idx) {
+      draftGallerySlots.splice(idx, 1);
+      if (draftGallerySlots.length === 0) draftGallerySlots = [''];
+      renderEditGallerySlotsList();
+    }
+
+    function handleGalleryFileUpload(e) {
+      if (!isEditableMode) {
+        showToast('Turn on Editable Mode first');
+        return;
+      }
+      const files = Array.from(e.target?.files || []);
+      if (!files.length) return;
+
+      files.forEach(file => {
+        const reader = new FileReader();
+        reader.onload = () => {
+          const dataUrl = String(reader.result || '');
+          const emptyIdx = draftGallerySlots.findIndex(s => !s || !s.trim());
+          if (emptyIdx !== -1) {
+            draftGallerySlots[emptyIdx] = dataUrl;
+          } else {
+            draftGallerySlots.push(dataUrl);
+          }
+          renderEditGallerySlotsList();
+
+          if (selectedMemberId && members[selectedMemberId]) {
+            members[selectedMemberId].gallery = [...draftGallerySlots];
+            persistDraft();
+            renderMemberGallerySlots(members[selectedMemberId]);
+            if (activeDashTab === 'gallery') switchDashTab('gallery');
+          }
+        };
+        reader.readAsDataURL(file);
+      });
+      e.target.value = '';
+      showToast(`Uploaded ${files.length} picture/GIF file(s)`);
     }
 
     function showToast(msg) {
