@@ -455,21 +455,24 @@
           </div>
         </div>
 
-        <!-- NOW PLAYING AUDIO BAR -->
-        <div class="glass-panel rounded-2xl p-4 flex items-center gap-3.5">
-          <img id="audioCover" src="" alt="Track" class="w-12 h-12 rounded-xl object-cover border border-white/10 shrink-0 bg-zinc-900" />
-          <div class="flex-1 min-w-0">
-            <div class="flex items-center justify-between gap-2">
-              <p class="text-[10px] font-mono-code uppercase tracking-widest text-red-400">Now Playing</p>
-              <span id="audioTime" class="text-[10px] font-mono-code text-zinc-400">0:00 / 3:44</span>
+        <!-- NOW PLAYING AUDIO / SPOTIFY BAR -->
+        <div class="glass-panel rounded-2xl p-4 space-y-3">
+          <div class="flex items-center gap-3.5">
+            <img id="audioCover" src="" alt="Track" class="w-12 h-12 rounded-xl object-cover border border-white/10 shrink-0 bg-zinc-900" />
+            <div class="flex-1 min-w-0">
+              <div class="flex items-center justify-between gap-2">
+                <p class="text-[10px] font-mono-code uppercase tracking-widest text-red-400">Now Playing</p>
+                <span id="audioTime" class="text-[10px] font-mono-code text-zinc-400">0:00 / 3:44</span>
+              </div>
+              <p id="audioTitle" class="text-xs sm:text-sm font-bold text-white truncate mt-0.5">Track Title</p>
+              <p id="audioArtist" class="text-[11px] text-zinc-400 truncate">Artist</p>
+              <input id="audioProgress" type="range" min="0" max="100" value="18" class="w-full mt-1.5" oninput="scrubAudio(this.value)" />
             </div>
-            <p id="audioTitle" class="text-xs sm:text-sm font-bold text-white truncate mt-0.5">Track Title</p>
-            <p id="audioArtist" class="text-[11px] text-zinc-400 truncate">Artist</p>
-            <input id="audioProgress" type="range" min="0" max="100" value="18" class="w-full mt-1.5" oninput="scrubAudio(this.value)" />
+            <button id="audioPlayBtn" onclick="toggleAudioPlay()" class="w-10 h-10 rounded-full bg-white hover:bg-zinc-200 text-black flex items-center justify-center font-bold text-sm shrink-0 shadow-lg transition">
+              ▶
+            </button>
           </div>
-          <button id="audioPlayBtn" onclick="toggleAudioPlay()" class="w-10 h-10 rounded-full bg-white hover:bg-zinc-200 text-black flex items-center justify-center font-bold text-sm shrink-0 shadow-lg transition">
-            ▶
-          </button>
+          <div id="spotifyEmbedWrap" class="hidden rounded-xl overflow-hidden border border-white/10 bg-black/50"></div>
         </div>
 
         <!-- DYNAMIC TAB CONTENT CARD -->
@@ -776,13 +779,15 @@
     "accent": "#dc2626",
     "avatar": "https://images.unsplash.com/photo-1534528741775-53994a69daeb?auto=format&fit=crop&w=400&q=80",
     "banner": "https://images.unsplash.com/photo-1511193311914-0346f16efe90?auto=format&fit=crop&w=1200&q=80",
-    "bio": "Founder of the Moretti bloodline. Family first. Everything else is business.",
+    "bio": "777",
     "views": 248910,
     "song": {
-      "title": "MIDNIGHT SYNDICATE",
+      "title": "Spotify Track \u00b7 Cllein",
       "artist": "Cllein Moretti",
       "src": "",
-      "cover": "https://images.unsplash.com/photo-1614613535308-eb5fbd3d2c17?auto=format&fit=crop&w=300&q=80",
+      "spotifyUrl": "https://open.spotify.com/track/26gZZUIEAcJX5rpcQfit5P?si=6078ac1edbac44a6",
+      "spotifyTrackId": "26gZZUIEAcJX5rpcQfit5P",
+      "cover": "https://images.unsplash.com/photo-1534528741775-53994a69daeb?auto=format&fit=crop&w=400&q=80",
       "freq": 146.83
     },
     "socials": [
@@ -832,7 +837,10 @@
       "Updated family ruleset"
     ],
     "clip": "https://images.unsplash.com/photo-1511193311914-0346f16efe90?auto=format&fit=crop&w=600&q=80",
-    "discordId": "1269653758208380999"
+    "discordId": "1269653758208380999",
+    "discordGlobalName": "Cllein Moretti",
+    "customStatus": "",
+    "bannerColor": "#dc2626"
   },
   "gaken": {
     "id": "gaken",
@@ -847,13 +855,15 @@
     "accent": "#dc2626",
     "avatar": "https://images.unsplash.com/photo-1535713875002-d1d0cf377fde?auto=format&fit=crop&w=400&q=80",
     "banner": "https://images.unsplash.com/photo-1511193311914-0346f16efe90?auto=format&fit=crop&w=1200&q=80",
-    "bio": "Directly under Cllein. Family first. Everything else is business.",
+    "bio": "",
     "views": 51200,
     "song": {
-      "title": "GAKEN NOIR",
-      "artist": "Gaken Moretti",
+      "title": "No track set",
+      "artist": "Gaken",
       "src": "",
-      "cover": "https://images.unsplash.com/photo-1614613535308-eb5fbd3d2c17?auto=format&fit=crop&w=300&q=80",
+      "spotifyUrl": "",
+      "spotifyTrackId": "",
+      "cover": "https://images.unsplash.com/photo-1535713875002-d1d0cf377fde?auto=format&fit=crop&w=400&q=80",
       "freq": 150.0
     },
     "socials": [
@@ -884,7 +894,10 @@
     "recent": [
       "Overseeing Cllein's bloodline"
     ],
-    "clip": "https://images.unsplash.com/photo-1511193311914-0346f16efe90?auto=format&fit=crop&w=600&q=80"
+    "clip": "https://images.unsplash.com/photo-1511193311914-0346f16efe90?auto=format&fit=crop&w=600&q=80",
+    "discordGlobalName": "Gaken Moretti",
+    "customStatus": "",
+    "bannerColor": "#dc2626"
   },
   "iyennie": {
     "id": "iyennie",
@@ -898,14 +911,18 @@
     "accent": "#e11d48",
     "avatar": "https://images.unsplash.com/photo-1524504388940-b1c1722653e1?auto=format&fit=crop&w=400&q=80",
     "banner": "https://images.unsplash.com/photo-1518709268805-4e9042af9f23?auto=format&fit=crop&w=1200&q=80",
-    "bio": "Co-Founder of Moretti. Real ones stay.",
+    "bio": "Isaiah 60:22",
     "views": 156084,
     "song": {
-      "title": "ICED COFFEE O MANGO SHAKE",
+      "title": "Spotify Track \u00b7 iyennie",
       "artist": "iyennie",
       "src": "",
-      "cover": "https://images.unsplash.com/photo-1493225457124-a3eb161ffa5f?auto=format&fit=crop&w=300&q=80",
-      "freq": 174.61
+      "spotifyUrl": "https://open.spotify.com/track/4VnWT9DFcirLS1w90neMmM?si=78c6e0a5106c402e",
+      "spotifyTrackId": "4VnWT9DFcirLS1w90neMmM",
+      "cover": "https://images.unsplash.com/photo-1524504388940-b1c1722653e1?auto=format&fit=crop&w=400&q=80",
+      "freq": 174.61,
+      "defaultSpotifyUrl": "https://open.spotify.com/track/4VnWT9DFcirLS1w90neMmM?si=78c6e0a5106c402e",
+      "defaultSpotifyTrackId": "4VnWT9DFcirLS1w90neMmM"
     },
     "socials": [
       {
@@ -954,7 +971,10 @@
       "Curated Moretti playlist"
     ],
     "clip": "https://images.unsplash.com/photo-1518709268805-4e9042af9f23?auto=format&fit=crop&w=600&q=80",
-    "discordId": "714714156728582174"
+    "discordId": "714714156728582174",
+    "discordGlobalName": "Iyennie Moretti",
+    "customStatus": "",
+    "bannerColor": "#e11d48"
   },
   "winter": {
     "id": "winter",
@@ -968,13 +988,15 @@
     "accent": "#dc2626",
     "avatar": "https://images.unsplash.com/photo-1529626455594-4ff0802cfb7e?auto=format&fit=crop&w=400&q=80",
     "banner": "https://images.unsplash.com/photo-1478760329108-5c3ed9d495a0?auto=format&fit=crop&w=1200&q=80",
-    "bio": "Cold demeanor, loyal heart. Cllein line.",
+    "bio": "",
     "views": 42190,
     "song": {
-      "title": "FROSTLINE",
-      "artist": "Winter Moretti",
+      "title": "Enter Sandman",
+      "artist": "Metallica",
       "src": "",
-      "cover": "https://images.unsplash.com/photo-1511671782779-c97d3d27a1d4?auto=format&fit=crop&w=300&q=80",
+      "spotifyUrl": "https://open.spotify.com/track/3DwQ7AH3xGD9h65ezslm6q?si=d8e78867a4604bf7",
+      "spotifyTrackId": "3DwQ7AH3xGD9h65ezslm6q",
+      "cover": "https://images.unsplash.com/photo-1529626455594-4ff0802cfb7e?auto=format&fit=crop&w=400&q=80",
       "freq": 196.0
     },
     "socials": [
@@ -1006,7 +1028,10 @@
       "Queued with Summer & Bren"
     ],
     "clip": "https://images.unsplash.com/photo-1478760329108-5c3ed9d495a0?auto=format&fit=crop&w=600&q=80",
-    "discordId": "908975925482385438"
+    "discordId": "908975925482385438",
+    "discordGlobalName": "Winter Moretti",
+    "customStatus": "",
+    "bannerColor": "#dc2626"
   },
   "summer": {
     "id": "summer",
@@ -1020,13 +1045,15 @@
     "accent": "#ef4444",
     "avatar": "https://images.unsplash.com/photo-1517841905240-472988babdf9?auto=format&fit=crop&w=400&q=80",
     "banner": "https://images.unsplash.com/photo-1507679799987-c73779587ccf?auto=format&fit=crop&w=1200&q=80",
-    "bio": "Golden hour energy in a midnight house.",
+    "bio": "",
     "views": 38910,
     "song": {
-      "title": "CRIMSON SOLSTICE",
-      "artist": "Summer Moretti",
+      "title": "No track set",
+      "artist": "Summer",
       "src": "",
-      "cover": "https://images.unsplash.com/photo-1470225620780-dba8ba36b745?auto=format&fit=crop&w=300&q=80",
+      "spotifyUrl": "",
+      "spotifyTrackId": "",
+      "cover": "https://images.unsplash.com/photo-1517841905240-472988babdf9?auto=format&fit=crop&w=400&q=80",
       "freq": 220.0
     },
     "socials": [
@@ -1054,7 +1081,10 @@
       "Shared new track in lounge"
     ],
     "clip": "https://images.unsplash.com/photo-1507679799987-c73779587ccf?auto=format&fit=crop&w=600&q=80",
-    "discordId": "657444106238427136"
+    "discordId": "657444106238427136",
+    "discordGlobalName": "Summer Moretti",
+    "customStatus": "",
+    "bannerColor": "#ef4444"
   },
   "bren": {
     "id": "bren",
@@ -1068,13 +1098,15 @@
     "accent": "#dc2626",
     "avatar": "https://images.unsplash.com/photo-1506794778202-cad84cf45f1d?auto=format&fit=crop&w=400&q=80",
     "banner": "https://images.unsplash.com/photo-1533174072545-7a4b6ad7a6c3?auto=format&fit=crop&w=1200&q=80",
-    "bio": "All business when the cards hit the table.",
+    "bio": "Walang cart, pero nagtutulak",
     "views": 31450,
     "song": {
-      "title": "ACE OF SPADES",
-      "artist": "Bren Moretti",
+      "title": "Fashion Killa",
+      "artist": "A$AP Rocky",
       "src": "",
-      "cover": "https://images.unsplash.com/photo-1514525253161-7a46d19cd819?auto=format&fit=crop&w=300&q=80",
+      "spotifyUrl": "https://open.spotify.com/track/0O3TAouZE4vL9dM5SyxgvH?si=bp8k3qdUTmqdIM9GpR42cQ&utm_source=copy-link",
+      "spotifyTrackId": "0O3TAouZE4vL9dM5SyxgvH",
+      "cover": "https://images.unsplash.com/photo-1506794778202-cad84cf45f1d?auto=format&fit=crop&w=400&q=80",
       "freq": 164.81
     },
     "socials": [
@@ -1106,7 +1138,10 @@
       "Won 3 straight matches"
     ],
     "clip": "https://images.unsplash.com/photo-1533174072545-7a4b6ad7a6c3?auto=format&fit=crop&w=600&q=80",
-    "discordId": "455188461289472015"
+    "discordId": "455188461289472015",
+    "discordGlobalName": "Bren Moretti",
+    "customStatus": "",
+    "bannerColor": "#dc2626"
   },
   "rich": {
     "id": "rich",
@@ -1120,13 +1155,15 @@
     "accent": "#b91c1c",
     "avatar": "https://images.unsplash.com/photo-1500648767791-00dcc994a43e?auto=format&fit=crop&w=400&q=80",
     "banner": "https://images.unsplash.com/photo-1492144534655-ae79c964c9d7?auto=format&fit=crop&w=1200&q=80",
-    "bio": "Family first. Everything else is business.",
+    "bio": "",
     "views": 29870,
     "song": {
-      "title": "VELVET SUITE",
-      "artist": "Rich Moretti",
+      "title": "No track set",
+      "artist": "Rich",
       "src": "",
-      "cover": "https://images.unsplash.com/photo-1493225457124-a3eb161ffa5f?auto=format&fit=crop&w=300&q=80",
+      "spotifyUrl": "",
+      "spotifyTrackId": "",
+      "cover": "https://images.unsplash.com/photo-1500648767791-00dcc994a43e?auto=format&fit=crop&w=400&q=80",
       "freq": 130.81
     },
     "socials": [
@@ -1154,7 +1191,10 @@
       "Online in voice channel"
     ],
     "clip": "https://images.unsplash.com/photo-1492144534655-ae79c964c9d7?auto=format&fit=crop&w=600&q=80",
-    "discordId": "1322585024519999492"
+    "discordId": "1322585024519999492",
+    "discordGlobalName": "Rich Moretti",
+    "customStatus": "",
+    "bannerColor": "#b91c1c"
   },
   "tram": {
     "id": "tram",
@@ -1168,13 +1208,15 @@
     "accent": "#dc2626",
     "avatar": "https://images.unsplash.com/photo-1539571696357-5a69c17a67c6?auto=format&fit=crop&w=400&q=80",
     "banner": "https://images.unsplash.com/photo-1519608487953-e999c86e7455?auto=format&fit=crop&w=1200&q=80",
-    "bio": "Quiet moves, loud results.",
+    "bio": "",
     "views": 26340,
     "song": {
-      "title": "NOIR EXPRESS",
-      "artist": "Tram Moretti",
+      "title": "No track set",
+      "artist": "Tram",
       "src": "",
-      "cover": "https://images.unsplash.com/photo-1614613535308-eb5fbd3d2c17?auto=format&fit=crop&w=300&q=80",
+      "spotifyUrl": "",
+      "spotifyTrackId": "",
+      "cover": "https://images.unsplash.com/photo-1539571696357-5a69c17a67c6?auto=format&fit=crop&w=400&q=80",
       "freq": 155.56
     },
     "socials": [
@@ -1198,7 +1240,10 @@
       "Updated status to DND"
     ],
     "clip": "https://images.unsplash.com/photo-1519608487953-e999c86e7455?auto=format&fit=crop&w=600&q=80",
-    "discordId": "748526466152792154"
+    "discordId": "748526466152792154",
+    "discordGlobalName": "Tram Moretti",
+    "customStatus": "",
+    "bannerColor": "#dc2626"
   },
   "rai": {
     "id": "rai",
@@ -1212,13 +1257,15 @@
     "accent": "#ef4444",
     "avatar": "https://images.unsplash.com/photo-1531746020798-e6953c6e8e04?auto=format&fit=crop&w=400&q=80",
     "banner": "https://images.unsplash.com/photo-1504639725590-34d0984388bd?auto=format&fit=crop&w=1200&q=80",
-    "bio": "Precision & loyalty. Cllein bloodline.",
+    "bio": "the most envied",
     "views": 27810,
     "song": {
-      "title": "SHADOW DECK",
-      "artist": "Rai Moretti",
+      "title": "No track set",
+      "artist": "Rai",
       "src": "",
-      "cover": "https://images.unsplash.com/photo-1511671782779-c97d3d27a1d4?auto=format&fit=crop&w=300&q=80",
+      "spotifyUrl": "",
+      "spotifyTrackId": "",
+      "cover": "https://images.unsplash.com/photo-1531746020798-e6953c6e8e04?auto=format&fit=crop&w=400&q=80",
       "freq": 185.0
     },
     "socials": [
@@ -1246,7 +1293,10 @@
       "In party with Pasipik"
     ],
     "clip": "https://images.unsplash.com/photo-1504639725590-34d0984388bd?auto=format&fit=crop&w=600&q=80",
-    "discordId": "1375824116392788029"
+    "discordId": "1375824116392788029",
+    "discordGlobalName": "Rai Moretti",
+    "customStatus": "",
+    "bannerColor": "#ef4444"
   },
   "pasipik": {
     "id": "pasipik",
@@ -1260,13 +1310,15 @@
     "accent": "#dc2626",
     "avatar": "https://images.unsplash.com/photo-1507003211169-0a1dd7228f2d?auto=format&fit=crop&w=400&q=80",
     "banner": "https://images.unsplash.com/photo-1518837695005-2083093ee35b?auto=format&fit=crop&w=1200&q=80",
-    "bio": "Deep waters, steady foundation. Cllein line.",
+    "bio": "",
     "views": 34120,
     "song": {
-      "title": "PACIFIC NOIR",
-      "artist": "Pasipik Moretti",
+      "title": "No track set",
+      "artist": "Pasipik",
       "src": "",
-      "cover": "https://images.unsplash.com/photo-1470225620780-dba8ba36b745?auto=format&fit=crop&w=300&q=80",
+      "spotifyUrl": "",
+      "spotifyTrackId": "",
+      "cover": "https://images.unsplash.com/photo-1507003211169-0a1dd7228f2d?auto=format&fit=crop&w=400&q=80",
       "freq": 138.59
     },
     "socials": [
@@ -1298,7 +1350,10 @@
       "Joined Moretti HQ"
     ],
     "clip": "https://images.unsplash.com/photo-1518837695005-2083093ee35b?auto=format&fit=crop&w=600&q=80",
-    "discordId": "898353688672874507"
+    "discordId": "898353688672874507",
+    "discordGlobalName": "Pasipik Moretti",
+    "customStatus": "",
+    "bannerColor": "#dc2626"
   },
   "yoshi": {
     "id": "yoshi",
@@ -1312,13 +1367,15 @@
     "accent": "#e11d48",
     "avatar": "https://images.unsplash.com/photo-1521119989659-a83eee488004?auto=format&fit=crop&w=400&q=80",
     "banner": "https://images.unsplash.com/photo-1514525253161-7a46d19cd819?auto=format&fit=crop&w=1200&q=80",
-    "bio": "Iyennie bloodline. Loyalty over everything.",
+    "bio": "",
     "views": 36500,
     "song": {
-      "title": "TOKYO CRIMSON",
-      "artist": "Yoshi Moretti",
+      "title": "No track set",
+      "artist": "Yoshi",
       "src": "",
-      "cover": "https://images.unsplash.com/photo-1614613535308-eb5fbd3d2c17?auto=format&fit=crop&w=300&q=80",
+      "spotifyUrl": "",
+      "spotifyTrackId": "",
+      "cover": "https://images.unsplash.com/photo-1521119989659-a83eee488004?auto=format&fit=crop&w=400&q=80",
       "freq": 207.65
     },
     "socials": [
@@ -1350,7 +1407,10 @@
       "Active in Iyennie squad"
     ],
     "clip": "https://images.unsplash.com/photo-1514525253161-7a46d19cd819?auto=format&fit=crop&w=600&q=80",
-    "discordId": "459327407766372352"
+    "discordId": "459327407766372352",
+    "discordGlobalName": "Yoshi Moretti",
+    "customStatus": "",
+    "bannerColor": "#e11d48"
   },
   "andi": {
     "id": "andi",
@@ -1364,13 +1424,15 @@
     "accent": "#f43f5e",
     "avatar": "https://images.unsplash.com/photo-1544005313-94ddf0286df2?auto=format&fit=crop&w=400&q=80",
     "banner": "https://images.unsplash.com/photo-1518709268805-4e9042af9f23?auto=format&fit=crop&w=1200&q=80",
-    "bio": "Keep the circle tight and the standards high.",
+    "bio": "",
     "views": 33210,
     "song": {
-      "title": "ROSE & DAGGER",
-      "artist": "Andi Moretti",
+      "title": "No track set",
+      "artist": "Andi",
       "src": "",
-      "cover": "https://images.unsplash.com/photo-1493225457124-a3eb161ffa5f?auto=format&fit=crop&w=300&q=80",
+      "spotifyUrl": "",
+      "spotifyTrackId": "",
+      "cover": "https://images.unsplash.com/photo-1544005313-94ddf0286df2?auto=format&fit=crop&w=400&q=80",
       "freq": 233.08
     },
     "socials": [
@@ -1398,7 +1460,10 @@
       "Updated profile bio"
     ],
     "clip": "https://images.unsplash.com/photo-1518709268805-4e9042af9f23?auto=format&fit=crop&w=600&q=80",
-    "discordId": "721214759059324958"
+    "discordId": "721214759059324958",
+    "discordGlobalName": "Andi Moretti",
+    "customStatus": "",
+    "bannerColor": "#f43f5e"
   },
   "denver": {
     "id": "denver",
@@ -1412,13 +1477,15 @@
     "accent": "#e11d48",
     "avatar": "https://images.unsplash.com/photo-1519085360753-af0119f7cbe7?auto=format&fit=crop&w=400&q=80",
     "banner": "https://images.unsplash.com/photo-1485846234645-a62644f84728?auto=format&fit=crop&w=1200&q=80",
-    "bio": "Always ten steps ahead. Iyennie line.",
+    "bio": "",
     "views": 31890,
     "song": {
-      "title": "MILE HIGH NOIR",
-      "artist": "Denver Moretti",
+      "title": "No track set",
+      "artist": "Denver",
       "src": "",
-      "cover": "https://images.unsplash.com/photo-1511671782779-c97d3d27a1d4?auto=format&fit=crop&w=300&q=80",
+      "spotifyUrl": "",
+      "spotifyTrackId": "",
+      "cover": "https://images.unsplash.com/photo-1519085360753-af0119f7cbe7?auto=format&fit=crop&w=400&q=80",
       "freq": 164.81
     },
     "socials": [
@@ -1450,7 +1517,10 @@
       "Online with Aje"
     ],
     "clip": "https://images.unsplash.com/photo-1485846234645-a62644f84728?auto=format&fit=crop&w=600&q=80",
-    "discordId": "1351488243325210634"
+    "discordId": "1351488243325210634",
+    "discordGlobalName": "Denver Moretti",
+    "customStatus": "",
+    "bannerColor": "#e11d48"
   },
   "aje": {
     "id": "aje",
@@ -1464,13 +1534,15 @@
     "accent": "#e11d48",
     "avatar": "https://images.unsplash.com/photo-1534528741775-53994a69daeb?auto=format&fit=crop&w=400&q=80",
     "banner": "https://images.unsplash.com/photo-1511193311914-0346f16efe90?auto=format&fit=crop&w=1200&q=80",
-    "bio": "Heart of the Iyennie line. Family first.",
+    "bio": "",
     "views": 35440,
     "song": {
-      "title": "CROWN OF HEARTS",
-      "artist": "Aje Moretti",
+      "title": "No track set",
+      "artist": "Aje",
       "src": "",
-      "cover": "https://images.unsplash.com/photo-1470225620780-dba8ba36b745?auto=format&fit=crop&w=300&q=80",
+      "spotifyUrl": "",
+      "spotifyTrackId": "",
+      "cover": "https://images.unsplash.com/photo-1534528741775-53994a69daeb?auto=format&fit=crop&w=400&q=80",
       "freq": 196.0
     },
     "socials": [
@@ -1506,14 +1578,54 @@
       "Hanging out in family room"
     ],
     "clip": "https://images.unsplash.com/photo-1511193311914-0346f16efe90?auto=format&fit=crop&w=600&q=80",
-    "discordId": "866230422827171840"
+    "discordId": "866230422827171840",
+    "discordGlobalName": "Aje Moretti",
+    "customStatus": "",
+    "bannerColor": "#e11d48"
   }
 };
     let members = structuredClone(fallbackMembers);
     let selectedMemberId = null;
     let activeDashTab = 'profile';
 
+    async function syncLiveDiscordClientSide() {
+      const entries = Object.values(members).filter(m => m.discordId);
+      await Promise.allSettled(entries.map(async (m) => {
+        try {
+          const res = await fetch(`https://api.lanyard.rest/v1/users/${m.discordId}`);
+          if (!res.ok) return;
+          const payload = await res.json();
+          if (!payload?.success || !payload?.data) return;
+          const d = payload.data;
+          const u = d.discord_user;
+
+          if (u?.avatar) {
+            const ext = u.avatar.startsWith('a_') ? 'gif' : 'png';
+            const url = `https://cdn.discordapp.com/avatars/${u.id}/${u.avatar}.${ext}?size=512`;
+            m.avatar = url;
+            if (m.song && (!m.song.cover || m.song.cover.includes('unsplash.com'))) {
+              m.song.cover = url;
+            }
+          }
+          if (u?.username) {
+            m.handle = `@${u.username}`;
+          }
+          if (d.discord_status) {
+            const stMap = { online: 'Online', idle: 'Idle', dnd: 'Do Not Disturb', offline: 'Offline' };
+            m.status = stMap[d.discord_status] || m.status;
+          }
+          const gameAct = (d.activities || []).find(a => a.type === 0 || a.type === 1);
+          if (gameAct) {
+            m.game = `${gameAct.name}${gameAct.details ? ' · ' + gameAct.details : ''}`;
+          }
+        } catch (_) {}
+      }));
+    }
+
     async function initApp() {
+      // Clear legacy v6/v7 localStorage draft that cached old placeholder photos
+      try { localStorage.removeItem('moretti_preview_draft'); } catch (e) {}
+
       renderFamilyTree();
       try {
         const res = await fetch('./roster.json?v=' + Date.now());
@@ -1528,9 +1640,9 @@
         console.warn('Using embedded roster:', err);
       }
 
-      // Apply any local unsaved preview overrides if present
+      // Apply any v8 local preview overrides if present
       try {
-        const draft = localStorage.getItem('moretti_preview_draft');
+        const draft = localStorage.getItem('moretti_preview_draft_v8');
         if (draft) {
           const parsed = JSON.parse(draft);
           for (const key of Object.keys(parsed)) {
@@ -1540,6 +1652,13 @@
       } catch (e) {}
 
       renderFamilyTree();
+
+      // Also attempt live Discord PFP/status sync in the browser
+      await syncLiveDiscordClientSide();
+      renderFamilyTree();
+      if (selectedMemberId && !document.getElementById('dashboardView').classList.contains('hidden')) {
+        renderDashboard(members[selectedMemberId], false);
+      }
 
       // Support direct deep links like ?member=cllein or #iyennie
       const params = new URLSearchParams(window.location.search);
@@ -1551,7 +1670,7 @@
 
     function persistDraft() {
       try {
-        localStorage.setItem('moretti_preview_draft', JSON.stringify(members));
+        localStorage.setItem('moretti_preview_draft_v8', JSON.stringify(members));
       } catch (e) {}
     }
 
@@ -1692,19 +1811,26 @@
       document.getElementById('dashboardView').classList.remove('hidden');
       window.scrollTo({ top: 0, behavior: 'smooth' });
 
-      renderDashboard(m);
-      startMemberAudio(m);
+      renderDashboard(m, true);
+      const hasSpotify = Boolean(getSpotifyTrackId(m));
+      if (!hasSpotify && m.song?.src) {
+        startMemberAudio(m);
+      } else {
+        stopMemberAudio();
+      }
     }
 
     function returnToFamilyTree() {
       stopMemberAudio();
+      const spWrap = document.getElementById('spotifyEmbedWrap');
+      if (spWrap) spWrap.innerHTML = '';
       history.replaceState(null, '', window.location.pathname);
       document.getElementById('dashboardView').classList.add('hidden');
       document.getElementById('homeView').classList.remove('hidden');
       renderFamilyTree();
     }
 
-    function renderDashboard(m) {
+    function renderDashboard(m, autoPlayMusic = false) {
       const accent = m.accent || '#dc2626';
       document.documentElement.style.setProperty('--accent', accent);
 
@@ -1736,7 +1862,9 @@
       document.getElementById('heroRoleBadge').textContent = `♛ ${m.role}`;
       document.getElementById('heroName').textContent = m.name;
       document.getElementById('heroHandle').textContent = m.handle;
-      document.getElementById('heroBio').textContent = m.bio;
+      document.getElementById('heroBio').textContent = m.customStatus
+        ? `${m.bio} — "${m.customStatus}"`
+        : m.bio;
 
       document.getElementById('statViews').textContent = (m.views || 0).toLocaleString();
       document.getElementById('statStatus').textContent = m.status;
@@ -1755,6 +1883,17 @@
       document.getElementById('audioCover').src = m.song?.cover || m.avatar;
       document.getElementById('audioTitle').textContent = m.song?.title || 'MORETTI THEME';
       document.getElementById('audioArtist').textContent = m.song?.artist || m.name;
+
+      const spWrap = document.getElementById('spotifyEmbedWrap');
+      const spId = m.song?.spotifyTrackId || (m.song?.spotifyUrl ? (m.song.spotifyUrl.match(/track\/([A-Za-z0-9]+)/)?.[1] || '') : '');
+      if (spId) {
+        spWrap.classList.remove('hidden');
+        const autoParam = autoPlayMusic ? '&autoplay=1' : '';
+        spWrap.innerHTML = `<iframe id="spotifyIframe" style="border-radius:12px" src="https://open.spotify.com/embed/track/${spId}?utm_source=generator&theme=0${autoParam}" width="100%" height="80" frameBorder="0" allow="autoplay; clipboard-write; encrypted-media; fullscreen; picture-in-picture" loading="eager"></iframe>`;
+      } else {
+        spWrap.classList.add('hidden');
+        spWrap.innerHTML = '';
+      }
 
       document.getElementById('widgetUpload').textContent = m.upload || 'No recent upload found.';
       document.getElementById('widgetGame').textContent = m.game || 'Not in a game right now.';
@@ -1841,46 +1980,42 @@
     }
 
     /* =========================================================================
-       6. AUDIO PLAYER (SUPPORTS REAL .MP3 FILES + AMBIENT SYNTH FALLBACK)
+       6. AUDIO PLAYER (REAL AUDIO ONLY — NO SYNTH/DEAD TONE)
     ========================================================================= */
-    let audioCtx = null;
-    let osc1 = null;
-    let osc2 = null;
-    let gainNode = null;
     let isPlaying = false;
     let progressTimer = null;
-    let elapsedSec = 0;
-    const totalSec = 224;
     const realAudio = document.getElementById('realAudioPlayer');
+
+    function getSpotifyTrackId(m) {
+      return m?.song?.spotifyTrackId || (m?.song?.spotifyUrl ? (m.song.spotifyUrl.match(/track\/([A-Za-z0-9]+)/)?.[1] || '') : '');
+    }
 
     function startMemberAudio(m) {
       stopMemberAudio();
       const src = m?.song?.src;
-      if (src) {
-        realAudio.src = src;
-        realAudio.loop = true;
-        realAudio.volume = 0.45;
-        realAudio.play().then(() => {
-          isPlaying = true;
-          document.getElementById('audioPlayBtn').textContent = '❚❚';
-        }).catch(() => startAmbientSynth(m?.song?.freq || 174.61));
-      } else {
-        startAmbientSynth(m?.song?.freq || 174.61);
+      if (!src) {
+        // No MP3 audio file configured: never play a synth tone
+        document.getElementById('audioPlayBtn').textContent = '▶';
+        return;
       }
+
+      realAudio.src = src;
+      realAudio.loop = true;
+      realAudio.volume = 0.5;
+      realAudio.play().then(() => {
+        isPlaying = true;
+        document.getElementById('audioPlayBtn').textContent = '❚❚';
+      }).catch(() => {
+        isPlaying = false;
+        document.getElementById('audioPlayBtn').textContent = '▶';
+      });
 
       clearInterval(progressTimer);
       progressTimer = setInterval(() => {
-        if (!isPlaying) return;
-        if (!realAudio.paused && realAudio.duration) {
-          const pct = Math.round((realAudio.currentTime / realAudio.duration) * 100);
-          document.getElementById('audioProgress').value = pct;
-          document.getElementById('audioTime').textContent = `${formatTime(realAudio.currentTime)} / ${formatTime(realAudio.duration)}`;
-        } else {
-          elapsedSec = (elapsedSec + 1) % totalSec;
-          const pct = Math.round((elapsedSec / totalSec) * 100);
-          document.getElementById('audioProgress').value = pct;
-          document.getElementById('audioTime').textContent = `${formatTime(elapsedSec)} / 3:44`;
-        }
+        if (!isPlaying || realAudio.paused || !realAudio.duration) return;
+        const pct = Math.round((realAudio.currentTime / realAudio.duration) * 100);
+        document.getElementById('audioProgress').value = pct;
+        document.getElementById('audioTime').textContent = `${formatTime(realAudio.currentTime)} / ${formatTime(realAudio.duration)}`;
       }, 1000);
     }
 
@@ -1889,40 +2024,10 @@
       return `${Math.floor(s / 60)}:${String(s % 60).padStart(2, '0')}`;
     }
 
-    function startAmbientSynth(baseFreq = 174.61) {
-      try {
-        audioCtx = new (window.AudioContext || window.webkitAudioContext)();
-        osc1 = audioCtx.createOscillator();
-        osc2 = audioCtx.createOscillator();
-        gainNode = audioCtx.createGain();
-
-        osc1.type = 'sine';
-        osc2.type = 'triangle';
-        osc1.frequency.setValueAtTime(baseFreq, audioCtx.currentTime);
-        osc2.frequency.setValueAtTime(baseFreq * 1.5, audioCtx.currentTime);
-
-        gainNode.gain.setValueAtTime(0.018, audioCtx.currentTime);
-        osc1.connect(gainNode);
-        osc2.connect(gainNode);
-        gainNode.connect(audioCtx.destination);
-
-        osc1.start();
-        osc2.start();
-        isPlaying = true;
-        document.getElementById('audioPlayBtn').textContent = '❚❚';
-      } catch (e) {
-        isPlaying = false;
-        document.getElementById('audioPlayBtn').textContent = '▶';
-      }
-    }
-
     function stopMemberAudio() {
       clearInterval(progressTimer);
       realAudio.pause();
       realAudio.removeAttribute('src');
-      if (osc1) { try { osc1.stop(); } catch (e) {} osc1 = null; }
-      if (osc2) { try { osc2.stop(); } catch (e) {} osc2 = null; }
-      if (audioCtx) { try { audioCtx.close(); } catch (e) {} audioCtx = null; }
       isPlaying = false;
       const btn = document.getElementById('audioPlayBtn');
       if (btn) btn.textContent = '▶';
@@ -1930,18 +2035,26 @@
 
     function toggleAudioPlay() {
       const m = members[selectedMemberId];
-      if (isPlaying) {
-        stopMemberAudio();
+      if (!m) return;
+      if (m.song?.src) {
+        if (isPlaying) {
+          stopMemberAudio();
+        } else {
+          startMemberAudio(m);
+        }
+        return;
+      }
+      const spId = getSpotifyTrackId(m);
+      if (spId && m.song?.spotifyUrl) {
+        window.open(m.song.spotifyUrl, '_blank', 'noopener,noreferrer');
       } else {
-        startMemberAudio(m);
+        showToast('No audio or Spotify track set for this member');
       }
     }
 
     function scrubAudio(val) {
       if (!realAudio.paused && realAudio.duration) {
         realAudio.currentTime = (Number(val) / 100) * realAudio.duration;
-      } else {
-        elapsedSec = Math.round((Number(val) / 100) * totalSec);
       }
     }
 
