@@ -3,18 +3,18 @@
     "id": "cllein",
     "name": "Cllein Moretti",
     "shortName": "Cllein",
-    "handle": "@cllein.moretti",
+    "handle": "@jellychibi0.0",
     "role": "FOUNDER",
     "branch": "founder",
-    "lineage": "Founder \u00b7 Head of House Moretti",
-    "status": "Online",
+    "lineage": "Founder · Head of House Moretti",
+    "status": "Do Not Disturb",
     "accent": "#dc2626",
-    "avatar": "https://images.unsplash.com/photo-1534528741775-53994a69daeb?auto=format&fit=crop&w=400&q=80",
-    "banner": "https://images.unsplash.com/photo-1511193311914-0346f16efe90?auto=format&fit=crop&w=1200&q=80",
+    "avatar": "https://cdn.discordapp.com/avatars/1269653758208380999/def7285a2f66be6c9029c3a8f5808fc5.png?size=512",
+    "banner": "https://cdn.discordapp.com/banners/1269653758208380999/395ee99f35f6f48a5ba27ab8fee9e084.png?size=1024",
     "bio": "777",
     "views": 248910,
     "song": {
-      "title": "Spotify Track \u00b7 Cllein",
+      "title": "Spotify Track · Cllein",
       "artist": "Cllein Moretti",
       "src": "",
       "spotifyUrl": "https://open.spotify.com/track/26gZZUIEAcJX5rpcQfit5P?si=6078ac1edbac44a6",
@@ -63,7 +63,7 @@
       "https://images.unsplash.com/photo-1542751371-adc38448a05e?auto=format&fit=crop&w=600&q=80"
     ],
     "upload": "Moretti Crest Vol. IV uploaded.",
-    "game": "High Stakes \u00b7 Moretti Table",
+    "game": "Not in a game right now.",
     "recent": [
       "Reviewed bloodline roster",
       "Updated family ruleset"
@@ -78,15 +78,15 @@
     "id": "gaken",
     "discordId": "1207808097863737405",
     "name": "Gaken Moretti",
-    "shortName": "Gaken",
-    "handle": "@gaken.moretti",
+    "shortName": "GAKEN",
+    "handle": "@aint.logic",
     "role": "UNDERBOSS",
     "branch": "cllein-sub",
-    "lineage": "Cllein's Line \u00b7 Second in Command",
-    "status": "Online",
+    "lineage": "Cllein's Line · Second in Command",
+    "status": "Offline",
     "accent": "#dc2626",
-    "avatar": "https://images.unsplash.com/photo-1535713875002-d1d0cf377fde?auto=format&fit=crop&w=400&q=80",
-    "banner": "https://images.unsplash.com/photo-1511193311914-0346f16efe90?auto=format&fit=crop&w=1200&q=80",
+    "avatar": "https://cdn.discordapp.com/avatars/1207808097863737405/483f5ac943427e74f45fc50b0e8ad81e.png?size=512",
+    "banner": "https://cdn.discordapp.com/banners/1207808097863737405/a_dfd4c4a2e0c005d7dd952db3625d422d.gif?size=1024",
     "bio": "",
     "views": 51200,
     "song": {
@@ -96,7 +96,7 @@
       "spotifyUrl": "",
       "spotifyTrackId": "",
       "cover": "https://images.unsplash.com/photo-1535713875002-d1d0cf377fde?auto=format&fit=crop&w=400&q=80",
-      "freq": 150.0
+      "freq": 150
     },
     "socials": [
       {
@@ -122,7 +122,7 @@
       "https://images.unsplash.com/photo-1511193311914-0346f16efe90?auto=format&fit=crop&w=600&q=80"
     ],
     "upload": "No recent upload found.",
-    "game": "In Voice \u00b7 Moretti HQ",
+    "game": "Not in a game right now.",
     "recent": [
       "Overseeing Cllein's bloodline"
     ],
@@ -134,20 +134,20 @@
   "iyennie": {
     "id": "iyennie",
     "name": "Iyennie Moretti",
-    "shortName": "Iyennie",
+    "shortName": "iyennie",
     "handle": "@only_yennie",
     "role": "CO-FOUNDER",
     "branch": "cofounder",
-    "lineage": "Co-Founder \u00b7 House Moretti",
-    "status": "Online",
+    "lineage": "Co-Founder · House Moretti",
+    "status": "Do Not Disturb",
     "accent": "#e11d48",
-    "avatar": "https://images.unsplash.com/photo-1524504388940-b1c1722653e1?auto=format&fit=crop&w=400&q=80",
-    "banner": "https://images.unsplash.com/photo-1518709268805-4e9042af9f23?auto=format&fit=crop&w=1200&q=80",
+    "avatar": "https://cdn.discordapp.com/avatars/714714156728582174/d2cc21b62b3befd2547ea0bae56734f7.png?size=512",
+    "banner": "https://cdn.discordapp.com/banners/714714156728582174/a_aa0fca6351f95ca63568e712dcd28a58.gif?size=1024",
     "bio": "Isaiah 60:22",
     "views": 156084,
     "song": {
-      "title": "Spotify Track \u00b7 iyennie",
-      "artist": "iyennie",
+      "title": "Nasan' ka Na Ba",
+      "artist": "Skusta Clee",
       "src": "",
       "spotifyUrl": "https://open.spotify.com/track/4VnWT9DFcirLS1w90neMmM?si=78c6e0a5106c402e",
       "spotifyTrackId": "4VnWT9DFcirLS1w90neMmM",
@@ -197,7 +197,7 @@
       "https://images.unsplash.com/photo-1514525253161-7a46d19cd819?auto=format&fit=crop&w=600&q=80"
     ],
     "upload": "No recent upload found.",
-    "game": "Not in a game right now.",
+    "game": "Visual Studio Code",
     "recent": [
       "iyennie updated profile banner",
       "Curated Moretti playlist"
@@ -211,15 +211,15 @@
   "winter": {
     "id": "winter",
     "name": "Winter Moretti",
-    "shortName": "Winter",
-    "handle": "@winter.moretti",
+    "shortName": "winwin ★",
+    "handle": "@badstellar",
     "role": "MORETTI",
     "branch": "cllein",
     "lineage": "Cllein's Bloodline",
-    "status": "Online",
+    "status": "Offline",
     "accent": "#dc2626",
-    "avatar": "https://images.unsplash.com/photo-1529626455594-4ff0802cfb7e?auto=format&fit=crop&w=400&q=80",
-    "banner": "https://images.unsplash.com/photo-1478760329108-5c3ed9d495a0?auto=format&fit=crop&w=1200&q=80",
+    "avatar": "https://cdn.discordapp.com/avatars/908975925482385438/c49e6b15d70e2a2694550f7da003c164.png?size=512",
+    "banner": "https://cdn.discordapp.com/banners/908975925482385438/16184510c4c3577f8f7b6da6d1803152.png?size=1024",
     "bio": "",
     "views": 42190,
     "song": {
@@ -229,7 +229,7 @@
       "spotifyUrl": "https://open.spotify.com/track/3DwQ7AH3xGD9h65ezslm6q?si=d8e78867a4604bf7",
       "spotifyTrackId": "3DwQ7AH3xGD9h65ezslm6q",
       "cover": "https://images.unsplash.com/photo-1529626455594-4ff0802cfb7e?auto=format&fit=crop&w=400&q=80",
-      "freq": 196.0
+      "freq": 196
     },
     "socials": [
       {
@@ -255,7 +255,7 @@
       "https://images.unsplash.com/photo-1478760329108-5c3ed9d495a0?auto=format&fit=crop&w=600&q=80"
     ],
     "upload": "Winter montage v2",
-    "game": "Valorant \u00b7 Competitive",
+    "game": "Not in a game right now.",
     "recent": [
       "Queued with Summer & Bren"
     ],
@@ -268,14 +268,14 @@
   "summer": {
     "id": "summer",
     "name": "Summer Moretti",
-    "shortName": "Summer",
-    "handle": "@summer.moretti",
+    "shortName": "sumsum ꨄ",
+    "handle": "@youkisum",
     "role": "MORETTI",
     "branch": "cllein",
     "lineage": "Cllein's Bloodline",
-    "status": "Idle",
+    "status": "Offline",
     "accent": "#ef4444",
-    "avatar": "https://images.unsplash.com/photo-1517841905240-472988babdf9?auto=format&fit=crop&w=400&q=80",
+    "avatar": "https://cdn.discordapp.com/avatars/657444106238427136/db96cf2ba542e045276cdce5e90e0f9a.png?size=512",
     "banner": "https://images.unsplash.com/photo-1507679799987-c73779587ccf?auto=format&fit=crop&w=1200&q=80",
     "bio": "",
     "views": 38910,
@@ -286,7 +286,7 @@
       "spotifyUrl": "",
       "spotifyTrackId": "",
       "cover": "https://images.unsplash.com/photo-1517841905240-472988babdf9?auto=format&fit=crop&w=400&q=80",
-      "freq": 220.0
+      "freq": 220
     },
     "socials": [
       {
@@ -308,7 +308,7 @@
       "https://images.unsplash.com/photo-1507679799987-c73779587ccf?auto=format&fit=crop&w=600&q=80"
     ],
     "upload": "No recent upload found.",
-    "game": "Spotify \u00b7 Listening Party",
+    "game": "Not in a game right now.",
     "recent": [
       "Shared new track in lounge"
     ],
@@ -321,14 +321,14 @@
   "bren": {
     "id": "bren",
     "name": "Bren Moretti",
-    "shortName": "Bren",
-    "handle": "@bren.moretti",
+    "shortName": "bren",
+    "handle": "@xuan.ngo1",
     "role": "MORETTI",
     "branch": "cllein",
     "lineage": "Cllein's Bloodline",
-    "status": "Online",
+    "status": "Do Not Disturb",
     "accent": "#dc2626",
-    "avatar": "https://images.unsplash.com/photo-1506794778202-cad84cf45f1d?auto=format&fit=crop&w=400&q=80",
+    "avatar": "https://cdn.discordapp.com/avatars/455188461289472015/91522d23b0fd1bbf69d6383e3d173daa.png?size=512",
     "banner": "https://images.unsplash.com/photo-1533174072545-7a4b6ad7a6c3?auto=format&fit=crop&w=1200&q=80",
     "bio": "Walang cart, pero nagtutulak",
     "views": 31450,
@@ -365,7 +365,7 @@
       "https://images.unsplash.com/photo-1533174072545-7a4b6ad7a6c3?auto=format&fit=crop&w=600&q=80"
     ],
     "upload": "Clutch Highlights #04",
-    "game": "Counter-Strike 2",
+    "game": "Not in a game right now.",
     "recent": [
       "Won 3 straight matches"
     ],
@@ -379,13 +379,13 @@
     "id": "rich",
     "name": "Rich Moretti",
     "shortName": "Rich",
-    "handle": "@rich.moretti",
+    "handle": "@rich2creamy.",
     "role": "MORETTI",
     "branch": "cllein",
     "lineage": "Cllein's Bloodline",
-    "status": "Online",
+    "status": "Do Not Disturb",
     "accent": "#b91c1c",
-    "avatar": "https://images.unsplash.com/photo-1500648767791-00dcc994a43e?auto=format&fit=crop&w=400&q=80",
+    "avatar": "https://cdn.discordapp.com/avatars/1322585024519999492/d9df353254fbac5338fa23f46abfb318.png?size=512",
     "banner": "https://images.unsplash.com/photo-1492144534655-ae79c964c9d7?auto=format&fit=crop&w=1200&q=80",
     "bio": "",
     "views": 29870,
@@ -418,7 +418,7 @@
       "https://images.unsplash.com/photo-1492144534655-ae79c964c9d7?auto=format&fit=crop&w=600&q=80"
     ],
     "upload": "Night Drive Clip",
-    "game": "GTA Online \u00b7 Moretti Org",
+    "game": "Not in a game right now.",
     "recent": [
       "Online in voice channel"
     ],
@@ -432,14 +432,14 @@
     "id": "tram",
     "name": "Tram Moretti",
     "shortName": "Tram",
-    "handle": "@tram.moretti",
+    "handle": "@tramsmoke",
     "role": "MORETTI",
     "branch": "cllein",
     "lineage": "Cllein's Bloodline",
     "status": "Do Not Disturb",
     "accent": "#dc2626",
-    "avatar": "https://images.unsplash.com/photo-1539571696357-5a69c17a67c6?auto=format&fit=crop&w=400&q=80",
-    "banner": "https://images.unsplash.com/photo-1519608487953-e999c86e7455?auto=format&fit=crop&w=1200&q=80",
+    "avatar": "https://cdn.discordapp.com/avatars/748526466152792154/5968ba3c3d814676bcb21d1d5aaaabe5.png?size=512",
+    "banner": "https://cdn.discordapp.com/banners/748526466152792154/18df898e793351501c0f09a4a70f2e10.png?size=1024",
     "bio": "",
     "views": 26340,
     "song": {
@@ -467,7 +467,7 @@
       "https://images.unsplash.com/photo-1519608487953-e999c86e7455?auto=format&fit=crop&w=600&q=80"
     ],
     "upload": "No recent upload found.",
-    "game": "Not in a game right now.",
+    "game": "ROBLOX",
     "recent": [
       "Updated status to DND"
     ],
@@ -481,14 +481,14 @@
     "id": "rai",
     "name": "Rai Moretti",
     "shortName": "Rai",
-    "handle": "@rai.moretti",
+    "handle": "@rai.antichix",
     "role": "MORETTI",
     "branch": "cllein",
     "lineage": "Cllein's Bloodline",
-    "status": "Online",
+    "status": "Do Not Disturb",
     "accent": "#ef4444",
-    "avatar": "https://images.unsplash.com/photo-1531746020798-e6953c6e8e04?auto=format&fit=crop&w=400&q=80",
-    "banner": "https://images.unsplash.com/photo-1504639725590-34d0984388bd?auto=format&fit=crop&w=1200&q=80",
+    "avatar": "https://cdn.discordapp.com/avatars/1375824116392788029/0738e2c2debc9de549be734665178995.png?size=512",
+    "banner": "https://cdn.discordapp.com/banners/1375824116392788029/be65673ca6ce69c105389e472ba162ff.png?size=1024",
     "bio": "the most envied",
     "views": 27810,
     "song": {
@@ -498,7 +498,7 @@
       "spotifyUrl": "",
       "spotifyTrackId": "",
       "cover": "https://images.unsplash.com/photo-1531746020798-e6953c6e8e04?auto=format&fit=crop&w=400&q=80",
-      "freq": 185.0
+      "freq": 185
     },
     "socials": [
       {
@@ -520,7 +520,7 @@
       "https://images.unsplash.com/photo-1504639725590-34d0984388bd?auto=format&fit=crop&w=600&q=80"
     ],
     "upload": "Late night stream VOD",
-    "game": "Apex Legends",
+    "game": "Not in a game right now.",
     "recent": [
       "In party with Pasipik"
     ],
@@ -534,13 +534,13 @@
     "id": "pasipik",
     "name": "Pasipik Moretti",
     "shortName": "Pasipik",
-    "handle": "@pasipik.moretti",
+    "handle": "@mr.simpaticoo",
     "role": "MORETTI",
     "branch": "cllein",
-    "lineage": "Cllein's Bloodline \u00b7 Anchor",
-    "status": "Online",
+    "lineage": "Cllein's Bloodline · Anchor",
+    "status": "Offline",
     "accent": "#dc2626",
-    "avatar": "https://images.unsplash.com/photo-1507003211169-0a1dd7228f2d?auto=format&fit=crop&w=400&q=80",
+    "avatar": "https://cdn.discordapp.com/avatars/898353688672874507/14fb0881c1a94709ec04d1ee8e449862.png?size=512",
     "banner": "https://images.unsplash.com/photo-1518837695005-2083093ee35b?auto=format&fit=crop&w=1200&q=80",
     "bio": "",
     "views": 34120,
@@ -577,7 +577,7 @@
       "https://images.unsplash.com/photo-1518837695005-2083093ee35b?auto=format&fit=crop&w=600&q=80"
     ],
     "upload": "Pacific Sessions #01",
-    "game": "In Voice \u00b7 Moretti HQ",
+    "game": "Not in a game right now.",
     "recent": [
       "Joined Moretti HQ"
     ],
@@ -591,13 +591,13 @@
     "id": "yoshi",
     "name": "Yoshi Moretti",
     "shortName": "Yoshi",
-    "handle": "@yoshi.moretti",
+    "handle": "@yoshi.dgaf",
     "role": "MORETTI",
     "branch": "iyennie",
     "lineage": "Iyennie's Bloodline",
-    "status": "Online",
+    "status": "Offline",
     "accent": "#e11d48",
-    "avatar": "https://images.unsplash.com/photo-1521119989659-a83eee488004?auto=format&fit=crop&w=400&q=80",
+    "avatar": "https://cdn.discordapp.com/avatars/459327407766372352/61a7e445f6bb89555a58540cd6e4c555.png?size=512",
     "banner": "https://images.unsplash.com/photo-1514525253161-7a46d19cd819?auto=format&fit=crop&w=1200&q=80",
     "bio": "",
     "views": 36500,
@@ -634,7 +634,7 @@
       "https://images.unsplash.com/photo-1514525253161-7a46d19cd819?auto=format&fit=crop&w=600&q=80"
     ],
     "upload": "No recent upload found.",
-    "game": "Valorant \u00b7 Premier",
+    "game": "Not in a game right now.",
     "recent": [
       "Active in Iyennie squad"
     ],
@@ -648,14 +648,14 @@
     "id": "andi",
     "name": "Andi Moretti",
     "shortName": "Andi",
-    "handle": "@andi.moretti",
+    "handle": "@sze_raff",
     "role": "MORETTI",
     "branch": "iyennie",
     "lineage": "Iyennie's Bloodline",
     "status": "Idle",
     "accent": "#f43f5e",
-    "avatar": "https://images.unsplash.com/photo-1544005313-94ddf0286df2?auto=format&fit=crop&w=400&q=80",
-    "banner": "https://images.unsplash.com/photo-1518709268805-4e9042af9f23?auto=format&fit=crop&w=1200&q=80",
+    "avatar": "https://cdn.discordapp.com/avatars/721214759059324958/51591956234afadf698fb9f4fe1f4164.png?size=512",
+    "banner": "https://cdn.discordapp.com/banners/721214759059324958/a_eed23bbec519b58882aa522730c09ed0.gif?size=1024",
     "bio": "",
     "views": 33210,
     "song": {
@@ -700,15 +700,15 @@
   "denver": {
     "id": "denver",
     "name": "Denver Moretti",
-    "shortName": "Denver",
-    "handle": "@denver.moretti",
+    "shortName": "den",
+    "handle": "@0x646e7672",
     "role": "MORETTI",
     "branch": "iyennie",
     "lineage": "Iyennie's Bloodline",
-    "status": "Online",
+    "status": "Offline",
     "accent": "#e11d48",
-    "avatar": "https://images.unsplash.com/photo-1519085360753-af0119f7cbe7?auto=format&fit=crop&w=400&q=80",
-    "banner": "https://images.unsplash.com/photo-1485846234645-a62644f84728?auto=format&fit=crop&w=1200&q=80",
+    "avatar": "https://cdn.discordapp.com/guilds/1560092850929016893/users/1351488243325210634/avatars/76adc7eb898d37e195adc54646d7768d.png?size=512",
+    "banner": "https://cdn.discordapp.com/banners/1351488243325210634/6bfaaa102feda69a0803e9b260d287f3.png?size=1024",
     "bio": "",
     "views": 31890,
     "song": {
@@ -744,7 +744,7 @@
       "https://images.unsplash.com/photo-1485846234645-a62644f84728?auto=format&fit=crop&w=600&q=80"
     ],
     "upload": "No recent upload found.",
-    "game": "FiveM \u00b7 Moretti City",
+    "game": "Not in a game right now.",
     "recent": [
       "Online with Aje"
     ],
@@ -757,14 +757,14 @@
   "aje": {
     "id": "aje",
     "name": "Aje Moretti",
-    "shortName": "Aje",
-    "handle": "@aje.moretti",
+    "shortName": "ja",
+    "handle": "@barbie.jaaa",
     "role": "MORETTI",
     "branch": "iyennie",
-    "lineage": "Iyennie's Bloodline \u00b7 Anchor",
-    "status": "Online",
+    "lineage": "Iyennie's Bloodline · Anchor",
+    "status": "Idle",
     "accent": "#e11d48",
-    "avatar": "https://images.unsplash.com/photo-1534528741775-53994a69daeb?auto=format&fit=crop&w=400&q=80",
+    "avatar": "https://cdn.discordapp.com/avatars/866230422827171840/ccc76a1a1b0537939eaabbe86d48385b.png?size=512",
     "banner": "https://images.unsplash.com/photo-1511193311914-0346f16efe90?auto=format&fit=crop&w=1200&q=80",
     "bio": "",
     "views": 35440,
@@ -775,7 +775,7 @@
       "spotifyUrl": "",
       "spotifyTrackId": "",
       "cover": "https://images.unsplash.com/photo-1534528741775-53994a69daeb?auto=format&fit=crop&w=400&q=80",
-      "freq": 196.0
+      "freq": 196
     },
     "socials": [
       {
@@ -805,7 +805,7 @@
       "https://images.unsplash.com/photo-1511193311914-0346f16efe90?auto=format&fit=crop&w=600&q=80"
     ],
     "upload": "Moretti Family Highlight",
-    "game": "In Voice \u00b7 Moretti Lounge",
+    "game": "Not in a game right now.",
     "recent": [
       "Hanging out in family room"
     ],
